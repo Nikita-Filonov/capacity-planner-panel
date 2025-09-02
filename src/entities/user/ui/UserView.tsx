@@ -15,7 +15,6 @@ const Name = styled(Typography)({
   textOverflow: 'ellipsis',
 });
 
-// TODO брать два символа
 export const UserView: FC<Props> = ({ user }) => {
   return (
     <Box>
