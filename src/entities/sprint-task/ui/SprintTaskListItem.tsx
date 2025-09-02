@@ -1,0 +1,42 @@
+import { BaseListItem } from '@/shared/ui/list-item';
+import type { SprintTask } from '@/entities/sprint-task/types';
+import type { FC, MouseEventHandler } from 'react';
+import { SprintTaskListItemMenu } from './SprintTaskListItemMenu';
+import { SprintTaskEstimateChip } from './SprintTaskEstimateChip';
+import { TrackerIcon } from '@/entities/tracker/ui';
+import { openExternalURL } from '@/shared/libs/url';
+
+type Props = {
+  sprintTask: SprintTask;
+  onOpenSprintTask: (task: SprintTask) => void;
+  onEditSprintTask: (task: SprintTask) => void;
+  onDeleteSprintTask: (task: SprintTask) => void;
+};
+
+export const SprintTaskListItem: FC<Props> = (props) => {
+  const { sprintTask, onOpenSprintTask, onEditSprintTask, onDeleteSprintTask } =
+    props;
+
+  const onOpen = () => onOpenSprintTask(sprintTask);
+
+  const onOpenURL: MouseEventHandler<SVGSVGElement> = (event) => {
+    event.stopPropagation();
+    openExternalURL(sprintTask.url);
+  };
+
+  return (
+    <BaseListItem
+      menu={
+        <SprintTaskListItemMenu
+          sprintTask={sprintTask}
+          onEditSprintTask={onEditSprintTask}
+          onDeleteSprintTask={onDeleteSprintTask}
+        />
+      }
+      icon={<TrackerIcon tracker={sprintTask.tracker} onClick={onOpenURL} />}
+      title={sprintTask.key}
+      label={<SprintTaskEstimateChip sprintTask={sprintTask} />}
+      onClick={onOpen}
+    />
+  );
+};

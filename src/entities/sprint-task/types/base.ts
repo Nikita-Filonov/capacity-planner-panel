@@ -1,0 +1,41 @@
+import { TimeUnit, Tracker } from '@/shared/constants';
+import type { UserId } from '@/entities/user/types';
+import type { SprintId } from '@/entities/sprint/types';
+
+export type SprintTaskId = number;
+
+export interface SprintTask {
+  id: number;
+  key: string;
+  url: string;
+  units: TimeUnit;
+  userId: SprintId;
+  tracker: Tracker;
+  estimate: number;
+  sprintId: SprintId;
+}
+
+export interface CreateSprintTaskRequest {
+  key: string;
+  userId: SprintId;
+  estimate: number;
+  sprintId: SprintId;
+}
+
+export interface UpdateSprintTaskRequest {
+  key: string;
+  estimate: number;
+}
+
+export interface GetSprintTaskResponse {
+  task: SprintTask;
+}
+
+export interface GetSprintTasksQuery extends Record<string, unknown> {
+  userId?: UserId | null;
+  sprintId: SprintId;
+}
+
+export interface GetSprintTasksResponse {
+  tasks: SprintTask[];
+}

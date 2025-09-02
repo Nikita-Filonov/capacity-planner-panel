@@ -1,0 +1,104 @@
+import { Stack } from '@mui/material';
+import type { SimpleUser } from '@/entities/user/types';
+import { type FC, useState } from 'react';
+import { BasePaper } from '@/shared/ui/paper';
+import { UserView } from '@/entities/user/ui';
+import { SprintCapacityView } from '@/entities/sprint/ui';
+import { ImportSprintTaskView } from '@/features/sprint-task/import-sprint-task/ui/';
+import { SprintTasksList } from '@/entities/sprint-task/ui';
+import type { SprintTask } from '@/entities/sprint-task/types';
+import { CreateSprintTaskModal } from '@/features/sprint-task/create-sprint-task/ui';
+import { UpdateSprintTaskModal } from '@/features/sprint-task/update-sprint-task/ui';
+import { DeleteSprintTaskModal } from '@/features/sprint-task/delete-sprint-task/ui';
+import { CloneSprintTasksModal } from '@/features/sprint-task/clone-sprint-tasks/ui';
+import { useGetSprintCapacityQuery } from '@/entities/sprint/api';
+import { useGetSprintTasksQuery } from '@/entities/sprint-task/api';
+
+type Props = {
+  user: SimpleUser;
+  sprintId: number;
+  projectId: number;
+};
+
+export const SprintTasksWorkloadByUserView: FC<Props> = (props) => {
+  const { user, sprintId, projectId } = props;
+  const [sprintTask, setSprintTask] = useState<SprintTask | null>(null);
+  const [createSprintTaskModal, setCreateSprintTaskModal] = useState(false);
+  const [updateSprintTaskModal, setUpdateSprintTaskModal] = useState(false);
+  const [deleteSprintTaskModal, setDeleteSprintTaskModal] = useState(false);
+  const [cloneSprintTasksModal, setCloneSprintTasksModal] = useState(false);
+
+  const getSprintTasksQuery = useGetSprintTasksQuery({ sprintId });
+  const getSprintCapacityQuery = useGetSprintCapacityQuery(sprintId);
+
+  const sprintTasks = getSprintTasksQuery?.data?.tasks?.filter(
+    (t) => t.userId === user.id,
+  );
+  const capacityByUser = getSprintCapacityQuery?.data?.sprintCapacityByUser;
+
+  const onClone = () => setCloneSprintTasksModal(true);
+
+  const onCreate = () => setCreateSprintTaskModal(true);
+
+  const onUpdate = (task: SprintTask) => {
+    setSprintTask(task);
+    setUpdateSprintTaskModal(true);
+  };
+
+  const onDelete = (task: SprintTask) => {
+    setSprintTask(task);
+    setDeleteSprintTaskModal(true);
+  };
+
+  return (
+    <BasePaper>
+      <Stack spacing={2}>
+        <UserView user={user} />
+        {capacityByUser && capacityByUser[user.id] && (
+          <SprintCapacityView capacity={capacityByUser[user.id]} />
+        )}
+        <ImportSprintTaskView
+          userId={user.id}
+          sprintId={sprintId}
+          projectId={projectId}
+        />
+        {sprintTasks && (
+          <SprintTasksList
+            sprintTasks={sprintTasks}
+            onOpenSprintTask={onUpdate}
+            onEditSprintTask={onUpdate}
+            onCloneSprintTasks={onClone}
+            onCreateSprintTask={onCreate}
+            onDeleteSprintTask={onDelete}
+          />
+        )}
+        <CreateSprintTaskModal
+          userId={user.id}
+          sprintId={sprintId}
+          modal={createSprintTaskModal}
+          setModal={setCreateSprintTaskModal}
+        />
+        {sprintTask && (
+          <UpdateSprintTaskModal
+            modal={updateSprintTaskModal}
+            setModal={setUpdateSprintTaskModal}
+            sprintTask={sprintTask}
+          />
+        )}
+        {sprintTask && (
+          <DeleteSprintTaskModal
+            modal={deleteSprintTaskModal}
+            setModal={setDeleteSprintTaskModal}
+            sprintTask={sprintTask}
+          />
+        )}
+        <CloneSprintTasksModal
+          modal={cloneSprintTasksModal}
+          setModal={setCloneSprintTasksModal}
+          destinationUserId={user.id}
+          destinationSprintId={sprintId}
+        />
+      </Stack>
+    </BasePaper>
+  );
+};
