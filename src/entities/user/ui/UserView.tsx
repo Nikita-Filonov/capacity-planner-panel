@@ -4,9 +4,12 @@ import { Box, Divider, Stack, Typography } from '@mui/material';
 import { BaseAvatar } from '@/shared/ui/avatar';
 import { BaseChip } from '@/shared/ui/chip';
 import { styled } from '@mui/material/styles';
+import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
+import { BaseIconButton } from '@/shared/ui/button';
 
 type Props = {
   user: SimpleUser;
+  onUserDetails?: (user: SimpleUser) => void;
 };
 
 const Name = styled(Typography)({
@@ -15,7 +18,13 @@ const Name = styled(Typography)({
   textOverflow: 'ellipsis',
 });
 
-export const UserView: FC<Props> = ({ user }) => {
+export const UserView: FC<Props> = ({ user, onUserDetails }) => {
+  const onDetails = () => {
+    if (onUserDetails) {
+      onUserDetails(user);
+    }
+  };
+
   return (
     <Box>
       <Stack direction="row" alignItems="center" justifyContent="space-between">
@@ -23,7 +32,14 @@ export const UserView: FC<Props> = ({ user }) => {
           <BaseAvatar>{user.username?.charAt(0).toUpperCase()}</BaseAvatar>
           <Name fontWeight={600}>{user.username}</Name>
         </Stack>
-        <BaseChip label={user.role.name} color="default" />
+        <Stack direction="row" alignItems="center" spacing={2}>
+          <BaseChip label={user.role.name} color="default" />
+          {onUserDetails && (
+            <BaseIconButton onClick={onDetails}>
+              <ArticleOutlinedIcon fontSize={'small'} />
+            </BaseIconButton>
+          )}
+        </Stack>
       </Stack>
       <Divider sx={{ mt: 2 }} />
     </Box>

@@ -1,9 +1,8 @@
-import { type FC } from 'react';
 import { BaseList } from '@/shared/ui/list';
 import { RoleListItem } from '@/entities/role/ui';
-import type { Role } from '@/entities/role/types';
+import type { SimpleRole } from '@/entities/role/types';
 
-type Props = {
+type Props<Role extends SimpleRole> = {
   roles: Role[];
   loading: boolean;
   readonly?: boolean;
@@ -13,7 +12,7 @@ type Props = {
   onRoleDetails?: (role: Role) => void;
 };
 
-export const RolesList: FC<Props> = (props) => {
+export const RolesList = <Role extends SimpleRole>(props: Props<Role>) => {
   const {
     roles,
     loading,

@@ -5,7 +5,7 @@ import { type FC, useState } from 'react';
 import type { SprintId } from '@/entities/sprint/types';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import PeopleAltOutlinedIcon from '@mui/icons-material/PeopleAltOutlined';
-import { useGetSprintQuery } from '../../entities/sprint/api';
+import { useGetSprintQuery } from '@/entities/sprint/api';
 
 type Props = {
   sprintId: SprintId;

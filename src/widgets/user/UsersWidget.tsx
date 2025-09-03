@@ -66,7 +66,7 @@ export const UsersWidget = () => {
       )}
       {user && (
         <UserDetailsModal
-          user={user}
+          userId={user.id}
           modal={userDetailsModal}
           setModal={setUserDetailsModal}
         />

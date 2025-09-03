@@ -1,9 +1,10 @@
 import { DetailsView } from '@/shared/ui/views';
-import type { Role } from '@/entities/role/types';
+import type { FullRole } from '@/entities/role/types';
 import type { FC } from 'react';
+import { RoleTrackerRulesChipsView } from '@/entities/role-tracker-rule/ui';
 
 type Props = {
-  role: Role;
+  role: FullRole;
 };
 
 export const RoleDetailsView: FC<Props> = ({ role }) => {
@@ -21,6 +22,12 @@ export const RoleDetailsView: FC<Props> = ({ role }) => {
           label: 'Adjustment hours per sprint',
           text: role.adjustmentHoursPerSprint,
           copyText: role.adjustmentHoursPerSprint.toString(),
+        },
+        {
+          label: 'Tracker rules',
+          content: (
+            <RoleTrackerRulesChipsView roleTrackerRules={role.trackerRules} />
+          ),
         },
       ]}
     />

@@ -1,20 +1,24 @@
 import { BaseModal } from '@/shared/ui/modal';
 import type { FC } from 'react';
-import type { Project } from '@/entities/project/types';
+import type { ProjectId } from '@/entities/project/types';
 import { ProjectDetailsView } from '@/entities/project/ui';
+import { useGetProjectQuery } from '@/entities/project/api';
 
 type Props = {
   modal: boolean;
   setModal: (modal: boolean) => void;
-  project: Project;
+  projectId: ProjectId;
 };
 
 export const ProjectDetailsModal: FC<Props> = (props) => {
-  const { modal, setModal, project } = props;
+  const { modal, setModal, projectId } = props;
+
+  const getProjectQuery = useGetProjectQuery(projectId, { enabled: modal });
+  const project = getProjectQuery?.data?.project;
 
   return (
     <BaseModal title={'Project details'} modal={modal} setModal={setModal}>
-      <ProjectDetailsView project={project} />
+      {project && <ProjectDetailsView project={project} />}
     </BaseModal>
   );
 };

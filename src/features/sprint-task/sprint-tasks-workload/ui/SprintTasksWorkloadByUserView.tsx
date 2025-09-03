@@ -7,6 +7,7 @@ import { SprintCapacityView } from '@/entities/sprint/ui';
 import { ImportSprintTaskView } from '@/features/sprint-task/import-sprint-task/ui/';
 import { SprintTasksList } from '@/entities/sprint-task/ui';
 import type { SprintTask } from '@/entities/sprint-task/types';
+import { UserDetailsModal } from '@/features/user/user-details/ui';
 import { CreateSprintTaskModal } from '@/features/sprint-task/create-sprint-task/ui';
 import { UpdateSprintTaskModal } from '@/features/sprint-task/update-sprint-task/ui';
 import { DeleteSprintTaskModal } from '@/features/sprint-task/delete-sprint-task/ui';
@@ -23,6 +24,7 @@ type Props = {
 export const SprintTasksWorkloadByUserView: FC<Props> = (props) => {
   const { user, sprintId, projectId } = props;
   const [sprintTask, setSprintTask] = useState<SprintTask | null>(null);
+  const [userDetailsModal, setUserDetailsModal] = useState(false);
   const [createSprintTaskModal, setCreateSprintTaskModal] = useState(false);
   const [updateSprintTaskModal, setUpdateSprintTaskModal] = useState(false);
   const [deleteSprintTaskModal, setDeleteSprintTaskModal] = useState(false);
@@ -50,10 +52,12 @@ export const SprintTasksWorkloadByUserView: FC<Props> = (props) => {
     setDeleteSprintTaskModal(true);
   };
 
+  const onUserDetails = () => setUserDetailsModal(true);
+
   return (
     <BasePaper>
       <Stack spacing={2}>
-        <UserView user={user} />
+        <UserView user={user} onUserDetails={onUserDetails} />
         {capacityByUser && capacityByUser[user.id] && (
           <SprintCapacityView capacity={capacityByUser[user.id]} />
         )}
@@ -72,6 +76,11 @@ export const SprintTasksWorkloadByUserView: FC<Props> = (props) => {
             onDeleteSprintTask={onDelete}
           />
         )}
+        <UserDetailsModal
+          modal={userDetailsModal}
+          setModal={setUserDetailsModal}
+          userId={user.id}
+        />
         <CreateSprintTaskModal
           userId={user.id}
           sprintId={sprintId}

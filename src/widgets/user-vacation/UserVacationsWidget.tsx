@@ -79,7 +79,7 @@ export const UserVacationsWidget = () => {
         <UserVacationDetailsModal
           modal={userVacationDetailsModal}
           setModal={setUserVacationDetailsModal}
-          userVacation={userVacation}
+          userVacationId={userVacation.id}
         />
       )}
     </Fragment>

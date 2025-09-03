@@ -9,13 +9,13 @@ type GetSprintsData = Awaited<ReturnType<typeof getSprints>>;
 type GetSprintCapacityData = Awaited<ReturnType<typeof getSprintCapacity>>;
 
 export const useGetSprintQuery = (
-  sprintId: SprintId,
+  id: SprintId,
   options?: QueryOptions<GetSprintData>,
 ) => {
   return useQuery({
     ...options,
-    queryKey: sprintsKeys.detail(sprintId),
-    queryFn: () => getSprint(sprintId),
+    queryKey: sprintsKeys.detail(id),
+    queryFn: () => getSprint(id),
   });
 };
 

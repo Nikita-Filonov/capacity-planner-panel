@@ -8,6 +8,14 @@ import type {
   UpdateRoleTrackerRuleRequest,
 } from '@/entities/role-tracker-rule/types';
 
+export const getRoleTrackerRule = async (
+  id: RoleTrackerRuleId,
+): Promise<GetRoleTrackerRuleResponse> => {
+  return httpClient
+    .get(`role-tracker-rules/${id}`)
+    .json<GetRoleTrackerRuleResponse>();
+};
+
 export const getRoleTrackerRules = async (
   query: GetRoleTrackerRulesQuery,
 ): Promise<GetRoleTrackerRulesResponse> => {

@@ -1,16 +1,22 @@
 import { BaseModal } from '@/shared/ui/modal';
 import type { FC } from 'react';
-import type { UserVacation } from '@/entities/user-vacation/types';
+import type { UserVacationId } from '@/entities/user-vacation/types';
 import { UserVacationDetailsView } from '@/entities/user-vacation/ui';
+import { useGetUserVacationQuery } from '@/entities/user-vacation/api';
 
 type Props = {
   modal: boolean;
   setModal: (modal: boolean) => void;
-  userVacation: UserVacation;
+  userVacationId: UserVacationId;
 };
 
 export const UserVacationDetailsModal: FC<Props> = (props) => {
-  const { modal, setModal, userVacation } = props;
+  const { modal, setModal, userVacationId } = props;
+
+  const getUserVacationQuery = useGetUserVacationQuery(userVacationId, {
+    enabled: modal,
+  });
+  const userVacation = getUserVacationQuery?.data?.vacation;
 
   return (
     <BaseModal
@@ -18,7 +24,7 @@ export const UserVacationDetailsModal: FC<Props> = (props) => {
       modal={modal}
       setModal={setModal}
     >
-      <UserVacationDetailsView userVacation={userVacation} />
+      {userVacation && <UserVacationDetailsView userVacation={userVacation} />}
     </BaseModal>
   );
 };

@@ -1,10 +1,10 @@
-import type { Role, RoleId } from '@/entities/role/types';
+import type { RoleId, SimpleRole } from '@/entities/role/types';
 import { type FC, useMemo } from 'react';
 import { BaseSelect } from '@/shared/ui/select';
 import { getRoleTitle } from '@/entities/role/libs';
 
 type Props = {
-  roles: Role[];
+  roles: SimpleRole[];
   roleId: RoleId | null;
   onSelectRoleId: (roleId: RoleId | null) => void;
 };

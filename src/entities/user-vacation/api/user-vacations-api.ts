@@ -8,6 +8,12 @@ import type {
   UserVacationId,
 } from '@/entities/user-vacation/types';
 
+export const getUserVacation = async (
+  id: UserVacationId,
+): Promise<GetUserVacationResponse> => {
+  return httpClient.get(`user-vacations/${id}`).json<GetUserVacationResponse>();
+};
+
 export const getUserVacations = async (
   query: GetUserVacationsQuery,
 ): Promise<GetUserVacationsResponse> => {

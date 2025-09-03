@@ -1,11 +1,11 @@
-import type { Role, RoleId } from '@/entities/role/types';
+import type { RoleId, SimpleRole } from '@/entities/role/types';
 import type { UserVacation } from '@/entities/user-vacation/types';
 
 export type UserId = number;
 
 export interface SimpleUser {
   id: UserId;
-  role: Role;
+  role: SimpleRole;
   slackId: string;
   username: string;
   jiraAccountId: string;

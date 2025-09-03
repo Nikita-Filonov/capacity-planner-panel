@@ -1,6 +1,7 @@
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import { IconButton, Menu } from '@mui/material';
+import { Menu } from '@mui/material';
 import { FC, Fragment, PropsWithChildren, ReactNode } from 'react';
+import { BaseIconButton } from '@/shared/ui/button';
 
 type Props = {
   icon?: ReactNode;
@@ -19,9 +20,9 @@ export const BaseMenu: FC<Props> = (props) => {
 
   return (
     <Fragment>
-      <IconButton size={'small'} onClick={onOpen}>
+      <BaseIconButton onClick={onOpen}>
         {icon || <MoreHorizIcon fontSize={'small'} />}
-      </IconButton>
+      </BaseIconButton>
       <Menu
         anchorEl={menu}
         open={Boolean(menu)}

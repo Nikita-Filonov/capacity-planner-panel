@@ -1,5 +1,6 @@
-import { Box, IconButton, styled } from '@mui/material';
+import { Box, styled, type SxProps, type Theme } from '@mui/material';
 import type { ReactNode } from 'react';
+import { BaseIconButton } from '@/shared/ui/button';
 
 const Row = styled(Box)(({ theme }) => ({
   gap: theme.spacing(1),
@@ -8,6 +9,7 @@ const Row = styled(Box)(({ theme }) => ({
 }));
 
 export type ActionItem = {
+  sx?: SxProps<Theme>;
   key?: string;
   icon?: ReactNode;
   onClick?: () => void;
@@ -27,15 +29,15 @@ export const ActionsView = ({ items }: Props) => {
   return (
     <Row>
       {items.map((action, index) => (
-        <IconButton
+        <BaseIconButton
+          sx={action.sx}
           key={index}
-          size="small"
           onClick={action.onClick}
           loading={action.loading}
           disabled={action.disabled}
         >
           {action.icon}
-        </IconButton>
+        </BaseIconButton>
       ))}
     </Row>
   );

@@ -1,20 +1,29 @@
 import { BaseModal } from '@/shared/ui/modal';
 import type { FC } from 'react';
-import type { FullUser } from '@/entities/user/types';
+import type { UserId } from '@/entities/user/types';
 import { UserDetailsView } from '@/entities/user/ui';
+import { useGetUserQuery } from '@/entities/user/api';
 
 type Props = {
-  user: FullUser;
   modal: boolean;
   setModal: (modal: boolean) => void;
+  userId: UserId;
 };
 
 export const UserDetailsModal: FC<Props> = (props) => {
-  const { user, modal, setModal } = props;
+  const { userId, modal, setModal } = props;
+
+  const getUserQuery = useGetUserQuery(userId, { enabled: modal });
+  const user = getUserQuery?.data?.user;
 
   return (
-    <BaseModal title={'User details'} modal={modal} setModal={setModal}>
-      <UserDetailsView user={user} />
+    <BaseModal
+      title={'User details'}
+      modal={modal}
+      loading={getUserQuery.isPending}
+      setModal={setModal}
+    >
+      {user && <UserDetailsView user={user} />}
     </BaseModal>
   );
 };

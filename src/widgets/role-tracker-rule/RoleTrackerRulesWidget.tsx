@@ -83,7 +83,7 @@ export const RoleTrackerRulesWidget = () => {
         <RoleTrackerRuleDetailsModal
           modal={roleTrackerRuleDetailsModal}
           setModal={setRoleTrackerRuleDetailsModal}
-          roleTrackerRule={roleTrackerRule}
+          roleTrackerRuleId={roleTrackerRule.id}
         />
       )}
     </Fragment>

@@ -1,5 +1,5 @@
 import { Fragment, useState } from 'react';
-import type { Role } from '@/entities/role/types';
+import type { FullRole } from '@/entities/role/types';
 import { RolesList, RolesToolbar } from '@/entities/role/ui';
 import { UpdateRoleModal } from '@/features/role/update-role/ui';
 import { CreateRoleModal } from '@/features/role/create-role/ui';
@@ -8,7 +8,7 @@ import { RoleDetailsModal } from '@/features/role/role-details/ui/';
 import { useGetRolesQuery } from '@/entities/role/api';
 
 export const RolesWidget = () => {
-  const [role, setRole] = useState<Role | null>(null);
+  const [role, setRole] = useState<FullRole | null>(null);
   const [createRoleModal, setCreateRoleModal] = useState(false);
   const [updateRoleModal, setUpdateRoleModal] = useState(false);
   const [deleteRoleModal, setDeleteRoleModal] = useState(false);
@@ -19,17 +19,17 @@ export const RolesWidget = () => {
 
   const onCreate = () => setCreateRoleModal(true);
 
-  const onUpdate = (role: Role) => {
+  const onUpdate = (role: FullRole) => {
     setRole(role);
     setUpdateRoleModal(true);
   };
 
-  const onDelete = (role: Role) => {
+  const onDelete = (role: FullRole) => {
     setRole(role);
     setDeleteRoleModal(true);
   };
 
-  const onDetails = (role: Role) => {
+  const onDetails = (role: FullRole) => {
     setRole(role);
     setRoleDetailsModal(true);
   };
@@ -66,7 +66,7 @@ export const RolesWidget = () => {
       )}
       {role && (
         <RoleDetailsModal
-          role={role}
+          roleId={role.id}
           modal={roleDetailsModal}
           setModal={setRoleDetailsModal}
         />

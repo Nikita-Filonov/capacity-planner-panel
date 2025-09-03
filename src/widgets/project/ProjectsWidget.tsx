@@ -84,7 +84,7 @@ export const ProjectsWidget = () => {
       )}
       {project && (
         <ProjectDetailsModal
-          project={project}
+          projectId={project.id}
           modal={projectDetailsModal}
           setModal={setProjectDetailsModal}
         />

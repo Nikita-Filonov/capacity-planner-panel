@@ -5,19 +5,21 @@ import {
   DetailsMenuItem,
   EditMenuItem,
 } from '@/shared/ui/menu';
-import { type FC, useState } from 'react';
-import type { Role } from '@/entities/role/types';
+import { useState } from 'react';
+import type { SimpleRole } from '@/entities/role/types';
 import RuleIcon from '@mui/icons-material/Rule';
 import { useAppNavigate } from '@/shared/routing/hooks';
 
-type Props = {
+type Props<Role extends SimpleRole> = {
   role: Role;
   onEditRole?: (role: Role) => void;
   onDeleteRole?: (role: Role) => void;
   onRoleDetails?: (role: Role) => void;
 };
 
-export const RoleListItemMenu: FC<Props> = (props) => {
+export const RoleListItemMenu = <Role extends SimpleRole>(
+  props: Props<Role>,
+) => {
   const { role, onEditRole, onDeleteRole, onRoleDetails } = props;
   const { goRoleTrackerRules } = useAppNavigate();
   const [menu, setMenu] = useState<null | HTMLElement>(null);

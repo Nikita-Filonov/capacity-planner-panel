@@ -10,7 +10,7 @@ export const PreviewUsersList = () => {
 
   return (
     <UsersList
-      users={users}
+      users={users.slice(0, 5)}
       loading={getUsersQuery.isPending}
       readonly={true}
       onOpenUser={goUsers}

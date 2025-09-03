@@ -1,8 +1,5 @@
 import {
-  Badge,
-  Box,
   Breakpoint,
-  Button,
   Dialog,
   DialogActions,
   DialogContent,
@@ -11,15 +8,14 @@ import {
   Theme,
 } from '@mui/material';
 import { FC, ReactNode } from 'react';
-import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
-import { LoadingView } from '@/shared/ui/views';
-
-type ModalAction = {
-  icon?: ReactNode;
-  onClick?: () => void;
-  badgeContent?: ReactNode;
-};
+import {
+  type ActionItem,
+  ActionsView,
+  HeaderView,
+  LoadingView,
+} from '@/shared/ui/views';
+import { BaseButton } from '../button';
 
 export type BaseModalProps = {
   children: ReactNode;
@@ -27,7 +23,7 @@ export type BaseModalProps = {
   modal: boolean;
   setModal: (modal: boolean) => void;
   maxWidth?: Breakpoint;
-  actions?: ModalAction[];
+  actions?: ActionItem[];
   onCancel?: () => void;
   onConfirm?: () => void;
   loading?: boolean;
@@ -65,38 +61,34 @@ export const BaseModal: FC<BaseModalProps> = (props) => {
       maxWidth={maxWidth}
       fullScreen={fullScreen}
     >
-      <Box sx={{ display: 'flex', alignItems: 'center' }}>
-        <DialogTitle>{title}</DialogTitle>
-        <Box sx={{ flexGrow: 1 }} />
-        {actions?.map((action, index) => (
-          <IconButton
-            size={'small'}
-            key={index}
-            sx={{ mr: 2 }}
-            onClick={action.onClick}
-          >
-            <Badge badgeContent={action.badgeContent} color="primary">
-              {action.icon}
-            </Badge>
-          </IconButton>
-        ))}
-        <IconButton sx={{ mr: 2 }} onClick={onClose}>
-          <CloseIcon />
-        </IconButton>
-      </Box>
+      <HeaderView
+        title={<DialogTitle>{title}</DialogTitle>}
+        right={
+          <ActionsView
+            items={[
+              ...(actions || []),
+              {
+                sx: { mr: 1.5 },
+                icon: <CloseIcon fontSize={'small'} />,
+                onClick: onClose,
+              },
+            ]}
+          />
+        }
+      />
       <DialogContent dividers={true} sx={contentSx}>
         {loading ? <LoadingView sx={{ height: 300 }} /> : children}
       </DialogContent>
-      <DialogActions>
-        <Button onClick={onClose}>Cancel</Button>
+      <DialogActions sx={{ pr: 1 }}>
+        <BaseButton onClick={onClose}>Cancel</BaseButton>
         {onConfirm && (
-          <Button
+          <BaseButton
             loading={confirmLoading}
             disabled={confirmDisabled}
             onClick={onConfirm}
           >
             Confirm
-          </Button>
+          </BaseButton>
         )}
       </DialogActions>
     </Dialog>

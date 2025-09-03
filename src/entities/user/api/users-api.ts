@@ -7,6 +7,10 @@ import type {
   UserId,
 } from '@/entities/user/types';
 
+export const getUser = async (id: UserId): Promise<GetUserResponse> => {
+  return await httpClient.get(`users/${id}`).json<GetUserResponse>();
+};
+
 export const getUsers = async (): Promise<GetUsersResponse> => {
   return await httpClient.get('users').json<GetUsersResponse>();
 };

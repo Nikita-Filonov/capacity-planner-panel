@@ -7,6 +7,10 @@ import type {
   UpdateRoleRequest,
 } from '@/entities/role/types';
 
+export const getRole = async (id: RoleId): Promise<GetRoleResponse> => {
+  return await httpClient.get(`roles/${id}`).json<GetRoleResponse>();
+};
+
 export const getRoles = async (): Promise<GetRolesResponse> => {
   return await httpClient.get('roles').json<GetRolesResponse>();
 };

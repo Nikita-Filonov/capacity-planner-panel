@@ -1,20 +1,19 @@
 import ManageAccountsOutlinedIcon from '@mui/icons-material/ManageAccountsOutlined';
 import { BaseListItem } from '@/shared/ui/list-item';
-import type { Role } from '@/entities/role/types';
-import type { FC } from 'react';
+import type { SimpleRole } from '@/entities/role/types';
 import { RoleListItemMenu } from './RoleListItemMenu';
 import { getRoleTitle } from '@/entities/role/libs';
 
-type Props = {
+type Props<Role extends SimpleRole> = {
   role: Role;
   readonly?: boolean;
-  onOpenRole: (user: Role) => void;
-  onEditRole?: (user: Role) => void;
-  onDeleteRole?: (user: Role) => void;
-  onRoleDetails?: (user: Role) => void;
+  onOpenRole: (role: Role) => void;
+  onEditRole?: (role: Role) => void;
+  onDeleteRole?: (role: Role) => void;
+  onRoleDetails?: (role: Role) => void;
 };
 
-export const RoleListItem: FC<Props> = (props) => {
+export const RoleListItem = <Role extends SimpleRole>(props: Props<Role>) => {
   const {
     role,
     readonly,

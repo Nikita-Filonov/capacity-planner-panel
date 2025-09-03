@@ -17,7 +17,7 @@ export const PreviewProjectsList = () => {
     <ProjectsList
       loading={getProjectsQuery.isPending}
       readonly={true}
-      projects={projects}
+      projects={projects.slice(0, 5)}
       onOpenProject={onOpen}
     />
   );

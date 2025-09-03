@@ -1,11 +1,11 @@
 import { BaseModal } from '@/shared/ui/modal';
 import { type FC, useEffect, useState } from 'react';
 import { useUpdateRoleMutation } from '@/entities/role/api';
-import type { Role, UpdateRoleRequest } from '@/entities/role/types';
+import type { SimpleRole, UpdateRoleRequest } from '@/entities/role/types';
 import { CreateRoleForm } from '@/entities/role/ui';
 
 type Props = {
-  role: Role;
+  role: SimpleRole;
   modal: boolean;
   setModal: (modal: boolean) => void;
 };

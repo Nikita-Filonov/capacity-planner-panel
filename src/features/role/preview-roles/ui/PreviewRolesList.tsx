@@ -10,7 +10,7 @@ export const PreviewRolesList = () => {
 
   return (
     <RolesList
-      roles={roles}
+      roles={roles.slice(0, 5)}
       loading={getRolesQuery.isPending}
       readonly={true}
       onOpenRole={goRoles}

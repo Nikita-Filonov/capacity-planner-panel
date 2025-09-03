@@ -1,10 +1,10 @@
 import { FC } from 'react';
-import type { Role } from '@/entities/role/types';
+import type { SimpleRole } from '@/entities/role/types';
 import { useDeleteRoleMutation } from '@/entities/role/api';
 import { ActionModal } from '@/shared/ui/modal';
 
 type Props = {
-  role: Role;
+  role: SimpleRole;
   modal: boolean;
   setModal: (modal: boolean) => void;
 };

@@ -83,7 +83,7 @@ export const SprintsWidget = () => {
       )}
       {sprint && (
         <SprintDetailsModal
-          sprint={sprint}
+          sprintId={sprint.id}
           modal={sprintDetailsModal}
           setModal={setSprintDetailsModal}
         />
