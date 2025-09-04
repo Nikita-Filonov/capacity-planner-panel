@@ -1,10 +1,10 @@
 import { BaseModal } from '@/shared/ui/modal';
 import { type FC, useEffect, useState } from 'react';
+import { TrackerFieldType } from '@/shared/constants';
 import { CreateRoleTrackerRuleForm } from '@/entities/role-tracker-rule/ui';
 import { useUpdateRoleTrackerRuleMutation } from '@/entities/role-tracker-rule/api';
 import {
   type RoleTrackerRule,
-  TrackerFieldType,
   type UpdateRoleTrackerRuleRequest,
 } from '@/entities/role-tracker-rule/types';
 

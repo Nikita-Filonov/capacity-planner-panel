@@ -1,6 +1,6 @@
 import { type FC, useMemo } from 'react';
 import { BaseSelect } from '@/shared/ui/select';
-import { TrackerFieldType } from '@/entities/role-tracker-rule/types';
+import { TrackerFieldType } from '@/shared/constants';
 
 type Props = {
   fieldType: TrackerFieldType | null;

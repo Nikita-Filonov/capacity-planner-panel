@@ -1,9 +1,9 @@
 import { BaseModal } from '@/shared/ui/modal';
 import { type FC, useEffect, useState } from 'react';
+import { TrackerFieldType } from '@/shared/constants';
 import { CreateRoleTrackerRuleForm } from '@/entities/role-tracker-rule/ui';
-import type { CreateRoleTrackerRuleRequest } from '@/entities/role-tracker-rule/types';
-import { TrackerFieldType } from '@/entities/role-tracker-rule/types';
 import { useCreateRoleTrackerRuleMutation } from '@/entities/role-tracker-rule/api';
+import type { CreateRoleTrackerRuleRequest } from '@/entities/role-tracker-rule/types';
 
 type Props = {
   modal: boolean;

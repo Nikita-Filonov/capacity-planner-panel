@@ -1,10 +1,8 @@
 import { Box } from '@mui/material';
-import type {
-  TrackerFieldType,
-  UpdateRoleTrackerRuleRequest,
-} from '@/entities/role-tracker-rule/types';
-import { TrackerFieldTypeSelect } from './TrackerFieldTypeSelect';
+import type { UpdateRoleTrackerRuleRequest } from '@/entities/role-tracker-rule/types';
 import { BaseTextInput } from '@/shared/ui/input';
+import { TrackerFieldType } from '@/shared/constants';
+import { TrackerFieldTypeSelect } from '@/entities/tracker/ui';
 
 type Props<Request extends UpdateRoleTrackerRuleRequest> = {
   request: Request;

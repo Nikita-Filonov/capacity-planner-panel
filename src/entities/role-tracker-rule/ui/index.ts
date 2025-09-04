@@ -1,5 +1,4 @@
 export * from './RoleTrackerRulesList';
-export * from './TrackerFieldTypeSelect';
 export * from './RoleTrackerRulesToolbar';
 export * from './RoleTrackerRuleListItem';
 export * from './RoleTrackerRulesChipsView';

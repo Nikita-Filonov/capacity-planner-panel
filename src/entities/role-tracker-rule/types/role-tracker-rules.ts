@@ -1,12 +1,7 @@
-import { Tracker } from '@/shared/constants';
+import { Tracker, TrackerFieldType } from '@/shared/constants';
 import type { RoleId } from '@/entities/role/types';
 
 export type RoleTrackerRuleId = number;
-
-export enum TrackerFieldType {
-  ASSIGNEE = 'assignee',
-  ESTIMATE = 'estimate',
-}
 
 export interface RoleTrackerRule {
   id: RoleTrackerRuleId;
