@@ -4,16 +4,16 @@ import { type FC, useState } from 'react';
 import { BasePaper } from '@/shared/ui/paper';
 import { UserView } from '@/entities/user/ui';
 import { SprintCapacityView } from '@/entities/sprint/ui';
-import { ImportSprintTaskView } from '@/features/sprint-task/import-sprint-task/ui/';
 import { SprintTasksList } from '@/entities/sprint-task/ui';
 import type { SprintTask } from '@/entities/sprint-task/types';
+import { useGetSprintCapacityQuery } from '@/entities/sprint/api';
+import { useGetSprintTasksQuery } from '@/entities/sprint-task/api';
 import { UserDetailsModal } from '@/features/user/user-details/ui';
 import { CreateSprintTaskModal } from '@/features/sprint-task/create-sprint-task/ui';
 import { UpdateSprintTaskModal } from '@/features/sprint-task/update-sprint-task/ui';
 import { DeleteSprintTaskModal } from '@/features/sprint-task/delete-sprint-task/ui';
 import { CloneSprintTasksModal } from '@/features/sprint-task/clone-sprint-tasks/ui';
-import { useGetSprintCapacityQuery } from '@/entities/sprint/api';
-import { useGetSprintTasksQuery } from '@/entities/sprint-task/api';
+import { ImportSprintTasksByUserView } from '@/features/sprint-task/import-sprint-tasks-by-user/ui/';
 
 type Props = {
   user: SimpleUser;
@@ -61,7 +61,7 @@ export const SprintTasksWorkloadByUserView: FC<Props> = (props) => {
         {capacityByUser && capacityByUser[user.id] && (
           <SprintCapacityView capacity={capacityByUser[user.id]} />
         )}
-        <ImportSprintTaskView
+        <ImportSprintTasksByUserView
           userId={user.id}
           sprintId={sprintId}
           projectId={projectId}

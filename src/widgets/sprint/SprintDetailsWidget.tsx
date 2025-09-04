@@ -6,6 +6,7 @@ import type { SprintId } from '@/entities/sprint/types';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import PeopleAltOutlinedIcon from '@mui/icons-material/PeopleAltOutlined';
 import { useGetSprintQuery } from '@/entities/sprint/api';
+import { Box } from '@mui/material';
 
 type Props = {
   sprintId: SprintId;
@@ -35,7 +36,11 @@ export const SprintDetailsWidget: FC<Props> = ({ sprintId }) => {
         },
       ]}
     >
-      {sprint && <SprintDetailsView sprint={sprint} />}
+      {sprint && (
+        <Box sx={{ mt: 2 }}>
+          <SprintDetailsView sprint={sprint} />
+        </Box>
+      )}
       {sprint && (
         <SetSprintUsersModal
           modal={sprintUsersModal}

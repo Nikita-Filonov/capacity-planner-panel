@@ -5,7 +5,8 @@ import type {
   GetSprintTaskResponse,
   GetSprintTasksQuery,
   GetSprintTasksResponse,
-  ImportSprintTaskFromTrackerRequest,
+  ImportSprintTasksFromTrackerByUserRequest,
+  ImportSprintTasksFromTrackerRequest,
   PullSprintTasksFromTrackerRequest,
   PushSprintTasksToTrackerRequest,
   SprintTaskId,
@@ -71,10 +72,18 @@ export const pullSprintTasksFromTracker = async (
     .json<GetSprintTasksResponse>();
 };
 
-export const importSprintTaskFromTracker = async (
-  request: ImportSprintTaskFromTrackerRequest,
-): Promise<GetSprintTaskResponse> => {
+export const importSprintTasksFromTracker = async (
+  request: ImportSprintTasksFromTrackerRequest,
+): Promise<GetSprintTasksResponse> => {
   return httpClient
     .post('sprint-tasks/import-from-tracker', { json: request })
+    .json<GetSprintTasksResponse>();
+};
+
+export const importSprintTasksFromTrackerByUser = async (
+  request: ImportSprintTasksFromTrackerByUserRequest,
+): Promise<GetSprintTaskResponse> => {
+  return httpClient
+    .post('sprint-tasks/import-from-tracker-by-user', { json: request })
     .json<GetSprintTaskResponse>();
 };

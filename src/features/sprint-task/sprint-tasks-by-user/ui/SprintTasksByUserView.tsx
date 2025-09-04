@@ -7,6 +7,7 @@ import { PushSprintTasksModal } from '@/features/sprint-task/push-sprint-tasks/u
 import { PullSprintTasksModal } from '@/features/sprint-task/pull-sprint-tasks/ui';
 import { PublishSprintCapacityReportModal } from '@/features/sprint/publish-sprint-capacity-report/ui';
 import { SlackIcon } from '@/shared/ui/icon';
+import { ImportSprintTasksView } from '../../import-sprint-tasks/ui';
 
 type Props = {
   loading: boolean;
@@ -63,6 +64,7 @@ export const SprintTasksByUserView: FC<Props> = (props) => {
         },
       ]}
     >
+      <ImportSprintTasksView sprintId={sprintId} projectId={projectId} />
       {children}
       <PushSprintTasksModal
         modal={pushSprintTasksModal}
