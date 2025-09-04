@@ -5,8 +5,9 @@ import type {
   GetSprintTaskResponse,
   GetSprintTasksQuery,
   GetSprintTasksResponse,
-  ImportSprintTasksFromTrackerByUserRequest,
-  ImportSprintTasksFromTrackerRequest,
+  ImportSprintTaskFromTrackerForUserRequest,
+  ImportSprintTasksFromTrackerForSprintRequest,
+  ImportSprintTasksFromTrackerForUsersRequest,
   PullSprintTasksFromTrackerRequest,
   PushSprintTasksToTrackerRequest,
   SprintTaskId,
@@ -72,18 +73,26 @@ export const pullSprintTasksFromTracker = async (
     .json<GetSprintTasksResponse>();
 };
 
-export const importSprintTasksFromTracker = async (
-  request: ImportSprintTasksFromTrackerRequest,
+export const importSprintTaskFromTrackerForUser = async (
+  request: ImportSprintTaskFromTrackerForUserRequest,
+): Promise<GetSprintTaskResponse> => {
+  return httpClient
+    .post('sprint-tasks/import-from-tracker-for-user', { json: request })
+    .json<GetSprintTaskResponse>();
+};
+
+export const importSprintTasksFromTrackerForUsers = async (
+  request: ImportSprintTasksFromTrackerForUsersRequest,
 ): Promise<GetSprintTasksResponse> => {
   return httpClient
-    .post('sprint-tasks/import-from-tracker', { json: request })
+    .post('sprint-tasks/import-from-tracker-for-users', { json: request })
     .json<GetSprintTasksResponse>();
 };
 
-export const importSprintTasksFromTrackerByUser = async (
-  request: ImportSprintTasksFromTrackerByUserRequest,
-): Promise<GetSprintTaskResponse> => {
+export const importSprintTasksFromTrackerForSprint = async (
+  request: ImportSprintTasksFromTrackerForSprintRequest,
+): Promise<GetSprintTasksResponse> => {
   return httpClient
-    .post('sprint-tasks/import-from-tracker-by-user', { json: request })
-    .json<GetSprintTaskResponse>();
+    .post('sprint-tasks/import-from-tracker-for-sprint', { json: request })
+    .json<GetSprintTasksResponse>();
 };

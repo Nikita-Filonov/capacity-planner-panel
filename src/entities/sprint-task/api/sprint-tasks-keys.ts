@@ -29,6 +29,10 @@ export const sprintTasksKeys = {
   clone: () => [...sprintTasksKeys.all, 'clone'] as const,
   pushToTracker: () => [...sprintTasksKeys.all, 'push-to-tracker'] as const,
   pullFromTracker: () => [...sprintTasksKeys.all, 'pull-from-tracker'] as const,
-  importFromTracker: () =>
-    [...sprintTasksKeys.all, 'import-from-tracker'] as const,
+  importFromTrackerForUser: () =>
+    [...sprintTasksKeys.all, 'import-from-tracker-for-user'] as const,
+  importFromTrackerForUsers: () =>
+    [...sprintTasksKeys.all, 'import-from-tracker-for-users'] as const,
+  importFromTrackerForSprint: () =>
+    [...sprintTasksKeys.all, 'import-from-tracker-for-sprint'] as const,
 };

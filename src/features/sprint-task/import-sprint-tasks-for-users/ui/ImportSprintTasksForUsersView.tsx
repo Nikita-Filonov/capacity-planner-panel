@@ -1,9 +1,9 @@
 import { type FC, useState } from 'react';
 import type { SprintId } from '@/entities/sprint/types';
 import type { ProjectId } from '@/entities/project/types';
-import type { ImportSprintTasksFromTrackerRequest } from '@/entities/sprint-task/types';
+import type { ImportSprintTasksFromTrackerForUsersRequest } from '@/entities/sprint-task/types';
 import { ImportSprintTasksForm } from '@/entities/sprint-task/ui';
-import { useImportSprintTaskFromTrackerMutation } from '@/entities/sprint-task/api';
+import { useImportSprintTasksFromTrackerForUsersMutation } from '@/entities/sprint-task/api';
 import { Box, Divider, Typography } from '@mui/material';
 
 type Props = {
@@ -11,16 +11,18 @@ type Props = {
   projectId: ProjectId;
 };
 
-export const ImportSprintTasksView: FC<Props> = (props) => {
+export const ImportSprintTasksForUsersView: FC<Props> = (props) => {
   const { sprintId, projectId } = props;
-  const [request, setRequest] = useState<ImportSprintTasksFromTrackerRequest>({
-    taskRef: '',
-    sprintId,
-    projectId,
-  });
-  const importSprintTaskMutation = useImportSprintTaskFromTrackerMutation({
-    onSuccess: () => setRequest({ ...request, taskRef: '' }),
-  });
+  const [request, setRequest] =
+    useState<ImportSprintTasksFromTrackerForUsersRequest>({
+      taskRef: '',
+      sprintId,
+      projectId,
+    });
+  const importSprintTaskMutation =
+    useImportSprintTasksFromTrackerForUsersMutation({
+      onSuccess: () => setRequest({ ...request, taskRef: '' }),
+    });
 
   const onImport = () => importSprintTaskMutation.mutate({ request });
 

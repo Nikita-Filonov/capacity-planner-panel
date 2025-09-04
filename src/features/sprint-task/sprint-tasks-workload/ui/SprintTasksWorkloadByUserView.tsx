@@ -13,7 +13,7 @@ import { CreateSprintTaskModal } from '@/features/sprint-task/create-sprint-task
 import { UpdateSprintTaskModal } from '@/features/sprint-task/update-sprint-task/ui';
 import { DeleteSprintTaskModal } from '@/features/sprint-task/delete-sprint-task/ui';
 import { CloneSprintTasksModal } from '@/features/sprint-task/clone-sprint-tasks/ui';
-import { ImportSprintTasksByUserView } from '@/features/sprint-task/import-sprint-tasks-by-user/ui/';
+import { ImportSprintTaskForUserView } from '@/features/sprint-task/import-sprint-task-for-user/ui';
 
 type Props = {
   user: SimpleUser;
@@ -61,7 +61,7 @@ export const SprintTasksWorkloadByUserView: FC<Props> = (props) => {
         {capacityByUser && capacityByUser[user.id] && (
           <SprintCapacityView capacity={capacityByUser[user.id]} />
         )}
-        <ImportSprintTasksByUserView
+        <ImportSprintTaskForUserView
           userId={user.id}
           sprintId={sprintId}
           projectId={projectId}

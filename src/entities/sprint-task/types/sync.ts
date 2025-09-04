@@ -2,14 +2,18 @@ import type { UserId } from '@/entities/user/types';
 import type { SprintId } from '@/entities/sprint/types';
 import type { ProjectId } from '@/entities/project/types';
 
-export interface ImportSprintTasksFromTrackerRequest {
-  taskRef: string;
+export interface ImportSprintTasksFromTrackerForSprintRequest {
   sprintId: SprintId;
   projectId: ProjectId;
 }
 
-export interface ImportSprintTasksFromTrackerByUserRequest
-  extends ImportSprintTasksFromTrackerRequest {
+export interface ImportSprintTasksFromTrackerForUsersRequest
+  extends ImportSprintTasksFromTrackerForSprintRequest {
+  taskRef: string;
+}
+
+export interface ImportSprintTaskFromTrackerForUserRequest
+  extends ImportSprintTasksFromTrackerForUsersRequest {
   userId: UserId;
 }
 

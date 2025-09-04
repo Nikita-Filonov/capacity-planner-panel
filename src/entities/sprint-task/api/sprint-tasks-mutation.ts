@@ -3,8 +3,9 @@ import {
   cloneSprintTasks,
   createSprintTask,
   deleteSprintTask,
-  importSprintTasksFromTracker,
-  importSprintTasksFromTrackerByUser,
+  importSprintTaskFromTrackerForUser,
+  importSprintTasksFromTrackerForSprint,
+  importSprintTasksFromTrackerForUsers,
   pullSprintTasksFromTracker,
   pushSprintTasksToTracker,
   updateSprintTask,
@@ -13,8 +14,9 @@ import { sprintTasksKeys } from './sprint-tasks-keys';
 import type {
   CloneSprintTasksRequest,
   CreateSprintTaskRequest,
-  ImportSprintTasksFromTrackerByUserRequest,
-  ImportSprintTasksFromTrackerRequest,
+  ImportSprintTaskFromTrackerForUserRequest,
+  ImportSprintTasksFromTrackerForSprintRequest,
+  ImportSprintTasksFromTrackerForUsersRequest,
   PullSprintTasksFromTrackerRequest,
   PushSprintTasksToTrackerRequest,
   SprintTaskId,
@@ -33,11 +35,14 @@ type PushSprintTasksToTrackerData = Awaited<
 type PullSprintTasksFromTrackerData = Awaited<
   ReturnType<typeof pullSprintTasksFromTracker>
 >;
-type ImportSprintTaskFromTrackerData = Awaited<
-  ReturnType<typeof importSprintTasksFromTracker>
+type ImportSprintTaskFromTrackerForUserData = Awaited<
+  ReturnType<typeof importSprintTaskFromTrackerForUser>
 >;
-type ImportSprintTaskFromTrackerByUserData = Awaited<
-  ReturnType<typeof importSprintTasksFromTrackerByUser>
+type ImportSprintTasksFromTrackerForUsersData = Awaited<
+  ReturnType<typeof importSprintTasksFromTrackerForUsers>
+>;
+type ImportSprintTasksFromTrackerForSprintData = Awaited<
+  ReturnType<typeof importSprintTasksFromTrackerForSprint>
 >;
 
 export const useCreateSprintTaskMutation = (
@@ -173,18 +178,18 @@ export const usePullSprintTasksFromTrackerMutation = (
   });
 };
 
-export const useImportSprintTaskFromTrackerMutation = (
+export const useImportSprintTaskFromTrackerForUserMutation = (
   options?: MutationOptions<
-    ImportSprintTaskFromTrackerData,
-    WithRequest<ImportSprintTasksFromTrackerRequest>
+    ImportSprintTaskFromTrackerForUserData,
+    WithRequest<ImportSprintTaskFromTrackerForUserRequest>
   >,
 ) => {
   const qc = useQueryClient();
 
   return useMutation({
     ...options,
-    mutationKey: sprintTasksKeys.importFromTracker(),
-    mutationFn: ({ request }) => importSprintTasksFromTracker(request),
+    mutationKey: sprintTasksKeys.importFromTrackerForUser(),
+    mutationFn: ({ request }) => importSprintTaskFromTrackerForUser(request),
     onSuccess: async (data, variables, ctx) => {
       await qc.invalidateQueries({ queryKey: sprintTasksKeys.list() });
       await qc.invalidateQueries({
@@ -195,18 +200,40 @@ export const useImportSprintTaskFromTrackerMutation = (
   });
 };
 
-export const useImportSprintTaskFromTrackerByUserMutation = (
+export const useImportSprintTasksFromTrackerForUsersMutation = (
   options?: MutationOptions<
-    ImportSprintTaskFromTrackerByUserData,
-    WithRequest<ImportSprintTasksFromTrackerByUserRequest>
+    ImportSprintTasksFromTrackerForUsersData,
+    WithRequest<ImportSprintTasksFromTrackerForUsersRequest>
   >,
 ) => {
   const qc = useQueryClient();
 
   return useMutation({
     ...options,
-    mutationKey: sprintTasksKeys.importFromTracker(),
-    mutationFn: ({ request }) => importSprintTasksFromTrackerByUser(request),
+    mutationKey: sprintTasksKeys.importFromTrackerForUsers(),
+    mutationFn: ({ request }) => importSprintTasksFromTrackerForUsers(request),
+    onSuccess: async (data, variables, ctx) => {
+      await qc.invalidateQueries({ queryKey: sprintTasksKeys.list() });
+      await qc.invalidateQueries({
+        queryKey: sprintsKeys.capacity(variables.request.sprintId),
+      });
+      options?.onSuccess?.(data, variables, ctx);
+    },
+  });
+};
+
+export const useImportSprintTasksFromTrackerForSprintMutation = (
+  options?: MutationOptions<
+    ImportSprintTasksFromTrackerForSprintData,
+    WithRequest<ImportSprintTasksFromTrackerForSprintRequest>
+  >,
+) => {
+  const qc = useQueryClient();
+
+  return useMutation({
+    ...options,
+    mutationKey: sprintTasksKeys.importFromTrackerForSprint(),
+    mutationFn: ({ request }) => importSprintTasksFromTrackerForSprint(request),
     onSuccess: async (data, variables, ctx) => {
       await qc.invalidateQueries({ queryKey: sprintTasksKeys.list() });
       await qc.invalidateQueries({

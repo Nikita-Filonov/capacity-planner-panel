@@ -1,12 +1,14 @@
 import type { FC } from 'react';
 import { ActionModal } from '@/shared/ui/modal';
+import type { SprintId } from '@/entities/sprint/types';
+import type { ProjectId } from '@/entities/project/types';
 import { usePushSprintTasksToTrackerMutation } from '@/entities/sprint-task/api';
 
 type Props = {
   modal: boolean;
   setModal: (modal: boolean) => void;
-  sprintId: number;
-  projectId: number;
+  sprintId: SprintId;
+  projectId: ProjectId;
 };
 
 export const PushSprintTasksModal: FC<Props> = (props) => {
