@@ -3,7 +3,7 @@ import { BaseTextInput } from '@/shared/ui/input';
 import type { CreateProjectRequest } from '@/entities/project/types';
 import type { FC } from 'react';
 import { TrackerSelect } from '@/entities/tracker/ui';
-import { Tracker } from '../../../shared/constants';
+import { Tracker } from '@/shared/constants';
 
 type Props = {
   request: CreateProjectRequest;

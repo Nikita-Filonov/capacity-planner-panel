@@ -1,4 +1,5 @@
 import { Box } from '@mui/material';
+import { BaseLabeledCheckbox } from '@/shared/ui/checkbox';
 import { BaseNumberInput, BaseTextInput } from '@/shared/ui/input';
 import type { UpdateSprintTaskRequest } from '@/entities/sprint-task/types';
 
@@ -30,6 +31,11 @@ export const CreateSprintTaskForm = <Request extends UpdateSprintTaskRequest>(
         label={'Estimate'}
         value={request.estimate}
         onChange={onRequest('estimate')}
+      />
+      <BaseLabeledCheckbox
+        label={'Important'}
+        checked={request.important}
+        onChange={onRequest('important')}
       />
     </Box>
   );

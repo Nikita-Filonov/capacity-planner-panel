@@ -18,6 +18,7 @@ export const UpdateSprintTaskModal: FC<Props> = (props) => {
   const [request, setRequest] = useState<UpdateSprintTaskRequest>({
     key: '',
     estimate: 0,
+    important: false,
   });
   const updateSprintTaskMutation = useUpdateSprintTaskMutation({
     onSuccess: () => setModal(false),
@@ -25,7 +26,11 @@ export const UpdateSprintTaskModal: FC<Props> = (props) => {
 
   useEffect(() => {
     if (modal) {
-      setRequest({ key: sprintTask.key, estimate: sprintTask.estimate });
+      setRequest({
+        key: sprintTask.key,
+        estimate: sprintTask.estimate,
+        important: sprintTask.important,
+      });
     }
   }, [modal, sprintTask]);
 

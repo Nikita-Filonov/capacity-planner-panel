@@ -1,5 +1,6 @@
 import { WidgetView } from '@/shared/ui/views';
 import { type FC, type PropsWithChildren, useState } from 'react';
+import { SlackIcon } from '@/shared/ui/icon';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import UploadOutlinedIcon from '@mui/icons-material/UploadOutlined';
 import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
@@ -8,8 +9,7 @@ import { PushSprintTasksModal } from '@/features/sprint-task/push-sprint-tasks/u
 import { PullSprintTasksModal } from '@/features/sprint-task/pull-sprint-tasks/ui';
 import { ImportSprintTasksForUsersView } from '@/features/sprint-task/import-sprint-tasks-for-users/ui';
 import { PublishSprintCapacityReportModal } from '@/features/sprint/publish-sprint-capacity-report/ui';
-import { SlackIcon } from '@/shared/ui/icon';
-import { ImportSprintTasksForSprintModal } from '../../import-sprint-tasks-for-sprint/ui';
+import { ImportSprintTasksForSprintModal } from '@/features/sprint-task/import-sprint-tasks-for-sprint/ui';
 
 type Props = {
   loading: boolean;

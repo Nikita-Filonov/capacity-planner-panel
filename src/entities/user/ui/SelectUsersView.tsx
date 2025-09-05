@@ -1,7 +1,7 @@
 import type { SimpleUser, UserId } from '@/entities/user/types';
 import { type FC, useMemo } from 'react';
 import { SelectUserListItem } from './SelectUserListItem';
-import { BaseList } from '../../../shared/ui/list';
+import { BaseList } from '@/shared/ui/list';
 
 type Props = {
   users: SimpleUser[];

@@ -3,8 +3,8 @@ import { FC } from 'react';
 
 type Props = {
   sx?: SxProps<Theme>;
-  value: string;
   label: string;
+  value?: string;
   onChange: (value: string) => void;
   placeholder?: string;
 };

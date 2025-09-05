@@ -22,6 +22,7 @@ const buildDefaultRequest = ({
   userId,
   estimate: 0,
   sprintId,
+  important: false,
 });
 
 export const CreateSprintTaskModal: FC<Props> = (props) => {

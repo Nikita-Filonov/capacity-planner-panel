@@ -1,3 +1,5 @@
+import { Stack } from '@mui/material';
+import StarIcon from '@mui/icons-material/Star';
 import { BaseListItem } from '@/shared/ui/list-item';
 import type { SprintTask } from '@/entities/sprint-task/types';
 import type { FC, MouseEventHandler } from 'react';
@@ -35,7 +37,14 @@ export const SprintTaskListItem: FC<Props> = (props) => {
       }
       icon={<TrackerIcon tracker={sprintTask.tracker} onClick={onOpenURL} />}
       title={sprintTask.key}
-      label={<SprintTaskEstimateChip sprintTask={sprintTask} />}
+      label={
+        <Stack spacing={1} direction={'row'}>
+          {sprintTask.important && (
+            <StarIcon color={'warning'} fontSize={'small'} />
+          )}
+          <SprintTaskEstimateChip sprintTask={sprintTask} />
+        </Stack>
+      }
       onClick={onOpen}
     />
   );

@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { getRole, getRoles } from './roles-api';
 import { rolesKeys } from './roles-keys';
 import type { QueryOptions } from '@/shared/api/http';
-import type { RoleId } from '../types';
+import type { RoleId } from '@/entities/role/types';
 
 type GetRoleData = Awaited<ReturnType<typeof getRole>>;
 type GetRolesData = Awaited<ReturnType<typeof getRoles>>;

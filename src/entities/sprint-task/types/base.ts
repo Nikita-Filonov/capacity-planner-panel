@@ -13,6 +13,7 @@ export interface SprintTask {
   tracker: Tracker;
   estimate: number;
   sprintId: SprintId;
+  important: boolean;
 }
 
 export interface CreateSprintTaskRequest {
@@ -20,11 +21,13 @@ export interface CreateSprintTaskRequest {
   userId: SprintId;
   estimate: number;
   sprintId: SprintId;
+  important: boolean;
 }
 
 export interface UpdateSprintTaskRequest {
-  key: string;
-  estimate: number;
+  key?: string;
+  estimate?: number;
+  important?: boolean;
 }
 
 export interface GetSprintTaskResponse {

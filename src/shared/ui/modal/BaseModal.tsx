@@ -15,7 +15,7 @@ import {
   HeaderView,
   LoadingView,
 } from '@/shared/ui/views';
-import { BaseButton } from '../button';
+import { BaseButton } from '@/shared/ui/button';
 
 export type BaseModalProps = {
   children: ReactNode;

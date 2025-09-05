@@ -1,7 +1,7 @@
 import { Box, Container } from '@mui/material';
 import { SxProps } from '@mui/system';
 import { FC, PropsWithChildren, type ReactNode } from 'react';
-import { BaseAppBar } from '../app-bar';
+import { BaseAppBar } from '@/shared/ui/app-bar';
 
 type Props = {
   sx?: SxProps;

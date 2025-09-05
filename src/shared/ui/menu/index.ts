@@ -6,3 +6,4 @@ export * from './EditMenuItem';
 export * from './DeleteMenuItem';
 export * from './DetailsMenuItem';
 export * from './SettingsMenuItem';
+export * from './ImportantMenuItem';

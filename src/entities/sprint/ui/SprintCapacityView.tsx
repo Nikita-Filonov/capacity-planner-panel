@@ -1,6 +1,6 @@
 import { Box, Grid, Typography } from '@mui/material';
 import { type FC } from 'react';
-import { BaseChip } from '../../../shared/ui/chip';
+import { BaseChip } from '@/shared/ui/chip';
 import type { SprintCapacity } from '@/entities/sprint/types';
 import { BaseProgress, BaseProgressLegend } from '@/shared/ui/progress';
 import {
