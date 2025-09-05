@@ -3,10 +3,10 @@ import { BaseTextInput } from '@/shared/ui/input';
 import type { CreateUserRequest } from '@/entities/user/types';
 import type { FC } from 'react';
 import { RoleSelect } from '@/entities/role/ui';
-import type { Role, RoleId } from '@/entities/role/types';
+import type { RoleId, SimpleRole } from '@/entities/role/types';
 
 type Props = {
-  roles: Role[];
+  roles: SimpleRole[];
   request: CreateUserRequest;
   setRequest: (request: CreateUserRequest) => void;
 };

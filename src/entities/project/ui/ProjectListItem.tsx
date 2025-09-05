@@ -4,6 +4,7 @@ import type { Project } from '@/entities/project/types';
 import type { FC } from 'react';
 import { ProjectListItemMenu } from './ProjectListItemMenu';
 import { getProjectTitle } from '@/entities/project/libs';
+import { getTrackerTitle } from '@/entities/tracker/libs';
 
 type Props = {
   project: Project;
@@ -43,6 +44,7 @@ export const ProjectListItem: FC<Props> = (props) => {
       }
       icon={<ArticleOutlinedIcon fontSize={'small'} />}
       title={getProjectTitle(project)}
+      subtitle={getTrackerTitle(project.tracker)}
       onClick={onOpen}
     />
   );

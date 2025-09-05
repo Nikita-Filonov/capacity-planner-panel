@@ -32,6 +32,11 @@ export const CreateProjectForm: FC<Props> = ({ request, setRequest }) => {
         tracker={request.tracker}
         onSelectTracker={onSelectTracker}
       />
+      <BaseTextInput
+        label={'Tracker project id'}
+        value={request.trackerProjectId}
+        onChange={onRequest('trackerProjectId')}
+      />
     </Box>
   );
 };

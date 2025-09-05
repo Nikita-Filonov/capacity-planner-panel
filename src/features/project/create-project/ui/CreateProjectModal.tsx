@@ -13,6 +13,7 @@ type Props = {
 const defaultRequest: CreateProjectRequest = {
   name: '',
   tracker: Tracker.JIRA,
+  trackerProjectId: '',
 };
 
 export const CreateProjectModal: FC<Props> = ({ modal, setModal }) => {

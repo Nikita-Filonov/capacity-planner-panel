@@ -6,6 +6,7 @@ export interface Project {
   id: ProjectId;
   name: string;
   tracker: Tracker;
+  trackerProjectId: string;
 }
 
 export interface GetProjectResponse {
@@ -19,6 +20,7 @@ export interface GetProjectsResponse {
 export interface CreateProjectRequest {
   name: string;
   tracker: Tracker;
+  trackerProjectId: string;
 }
 
 export type UpdateProjectRequest = CreateProjectRequest;

@@ -1,9 +1,9 @@
-import { BaseTextInput } from '../../../shared/ui/input';
-import { BaseButton } from '../../../shared/ui/button';
+import { BaseButton } from '@/shared/ui/button';
+import { BaseTextInput } from '@/shared/ui/input';
 import { Stack } from '@mui/material';
-import type { ImportSprintTasksFromTrackerRequest } from '../types';
+import type { ImportSprintTasksFromTrackerForUsersRequest } from '@/entities/sprint-task/types';
 
-type Props<Request extends ImportSprintTasksFromTrackerRequest> = {
+type Props<Request extends ImportSprintTasksFromTrackerForUsersRequest> = {
   loading: boolean;
   request: Request;
   onImport: () => void;
@@ -11,7 +11,7 @@ type Props<Request extends ImportSprintTasksFromTrackerRequest> = {
 };
 
 export const ImportSprintTasksForm = <
-  Request extends ImportSprintTasksFromTrackerRequest,
+  Request extends ImportSprintTasksFromTrackerForUsersRequest,
 >(
   props: Props<Request>,
 ) => {

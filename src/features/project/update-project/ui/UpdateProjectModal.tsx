@@ -15,6 +15,7 @@ export const UpdateProjectModal: FC<Props> = ({ modal, setModal, project }) => {
   const [request, setRequest] = useState<UpdateProjectRequest>({
     name: '',
     tracker: Tracker.JIRA,
+    trackerProjectId: '',
   });
   const updateProjectMutation = useUpdateProjectMutation({
     onSuccess: () => setModal(false),
@@ -22,7 +23,11 @@ export const UpdateProjectModal: FC<Props> = ({ modal, setModal, project }) => {
 
   useEffect(() => {
     if (modal) {
-      setRequest({ name: project.name, tracker: project.tracker });
+      setRequest({
+        name: project.name,
+        tracker: project.tracker,
+        trackerProjectId: project.trackerProjectId,
+      });
     }
   }, [modal, project]);
 
