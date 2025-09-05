@@ -68,6 +68,7 @@ export const SprintTasksWorkloadByUserView: FC<Props> = (props) => {
         />
         {sprintTasks && (
           <SprintTasksList
+            user={user}
             sprintTasks={sprintTasks}
             onOpenSprintTask={onUpdate}
             onEditSprintTask={onUpdate}

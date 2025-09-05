@@ -5,7 +5,7 @@ import type { SprintId } from '@/entities/sprint/types';
 export type SprintTaskId = number;
 
 export interface SprintTask {
-  id: number;
+  id: SprintTaskId;
   key: string;
   url: string;
   units: TimeUnit;
@@ -26,6 +26,7 @@ export interface CreateSprintTaskRequest {
 
 export interface UpdateSprintTaskRequest {
   key?: string;
+  userId?: UserId;
   estimate?: number;
   important?: boolean;
 }

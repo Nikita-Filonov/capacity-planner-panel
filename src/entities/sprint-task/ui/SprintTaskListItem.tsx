@@ -1,6 +1,7 @@
 import { Stack } from '@mui/material';
 import StarIcon from '@mui/icons-material/Star';
-import { BaseListItem } from '@/shared/ui/list-item';
+import { DraggableListItem } from '@/shared/ui/list-item';
+import type { SimpleUser } from '@/entities/user/types';
 import type { SprintTask } from '@/entities/sprint-task/types';
 import type { FC, MouseEventHandler } from 'react';
 import { SprintTaskListItemMenu } from './SprintTaskListItemMenu';
@@ -9,6 +10,7 @@ import { TrackerIcon } from '@/entities/tracker/ui';
 import { openExternalURL } from '@/shared/libs/url';
 
 type Props = {
+  user: SimpleUser;
   sprintTask: SprintTask;
   onOpenSprintTask: (task: SprintTask) => void;
   onEditSprintTask: (task: SprintTask) => void;
@@ -16,8 +18,13 @@ type Props = {
 };
 
 export const SprintTaskListItem: FC<Props> = (props) => {
-  const { sprintTask, onOpenSprintTask, onEditSprintTask, onDeleteSprintTask } =
-    props;
+  const {
+    user,
+    sprintTask,
+    onOpenSprintTask,
+    onEditSprintTask,
+    onDeleteSprintTask,
+  } = props;
 
   const onOpen = () => onOpenSprintTask(sprintTask);
 
@@ -27,7 +34,9 @@ export const SprintTaskListItem: FC<Props> = (props) => {
   };
 
   return (
-    <BaseListItem
+    <DraggableListItem
+      id={sprintTask.id.toString()}
+      data={{ fromRoleId: user.role.id, fromUserId: sprintTask.userId }}
       menu={
         <SprintTaskListItemMenu
           sprintTask={sprintTask}
