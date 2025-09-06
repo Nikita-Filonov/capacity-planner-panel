@@ -1,11 +1,11 @@
 import { type FC } from 'react';
-import { SprintTasksWorkloadByUserView } from '@/features/sprint-task/sprint-tasks-workload/ui';
 import { Grid } from '@mui/material';
 import type { SprintId } from '@/entities/sprint/types';
 import type { ProjectId } from '@/entities/project/types';
 import { SprintTasksByUserView } from '@/features/sprint-task/sprint-tasks-by-user/ui';
 import { useGetSprintQuery } from '@/entities/sprint/api';
 import { useGetSprintTasksQuery } from '@/entities/sprint-task/api';
+import { SprintTasksWorkloadByUserView } from '@/features/sprint-task/sprint-tasks-workload/ui';
 import { DragAndDropSprintTasksProvider } from '@/features/sprint-task/drag-and-drop-sprint-tasks/ui';
 
 type Props = {
