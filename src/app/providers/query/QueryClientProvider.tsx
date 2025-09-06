@@ -5,10 +5,11 @@ import {
   QueryClientProvider as LibQueryClientProvider,
 } from '@tanstack/react-query';
 import type { FC, PropsWithChildren } from 'react';
+import { handleHTTPError } from '@/shared/libs/api';
 
 const queryClient = new QueryClient({
-  queryCache: new QueryCache({ onError: console.log }),
-  mutationCache: new MutationCache({ onError: console.log }),
+  queryCache: new QueryCache({ onError: handleHTTPError }),
+  mutationCache: new MutationCache({ onError: handleHTTPError }),
   defaultOptions: {
     queries: {
       staleTime: 60000,
