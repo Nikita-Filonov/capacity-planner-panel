@@ -46,8 +46,8 @@ export const DroppableList: FC<Props> = (props) => {
   const droppableStyle = {
     borderRadius: 2,
     transition: 'all .12s ease-in-out',
-    border: droppable.isOver ? '1px solid' : undefined,
-    borderColor: droppable.isOver ? 'primary.main' : undefined,
+    border: '1px solid',
+    borderColor: droppable.isOver ? 'primary.main' : 'divider',
     backgroundColor: droppable.isOver ? 'action.hover' : 'background.paper',
     ...(dropDisabled && { cursor: 'not-allowed', opacity: 0.7 }),
   } as const;
