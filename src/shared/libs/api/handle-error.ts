@@ -1,5 +1,5 @@
 import { notifyError } from '@/shared/notify';
-import { HTTPError } from '@/shared/api/http/error';
+import { HTTPError } from '@/shared/api/http';
 
 export const handleHTTPError = (error: unknown) => {
   if (error instanceof HTTPError) {
@@ -7,7 +7,7 @@ export const handleHTTPError = (error: unknown) => {
       return notifyError(error.systemError);
     }
 
-    return notifyError(`HTTP ${error.status ?? ''} ${error.message}`);
+    return notifyError(`HTTP ${error.status ?? ''}`);
   }
 
   return notifyError(error instanceof Error ? error.message : 'Unknown error');
