@@ -7,7 +7,7 @@ export type ToastOptions = {
 
 type Notify = (message: string, options?: ToastOptions) => void;
 
-let impl: Notify = (msg) => console.log('[toast]', msg);
+let impl: Notify = (message) => console.log('[toast]', message);
 export const setNotifier = (fn: Notify) => {
   impl = fn;
 };
