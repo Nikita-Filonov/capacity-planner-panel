@@ -3,6 +3,7 @@ import { type FC, useEffect, useState } from 'react';
 import type { Sprint, UpdateSprintRequest } from '@/entities/sprint/types';
 import { UpdateSprintForm } from '@/entities/sprint/ui';
 import { useUpdateSprintMutation } from '@/entities/sprint/api';
+import { useValidationErrorsStore } from '@/shared/libs/api';
 
 type Props = {
   modal: boolean;
@@ -11,13 +12,17 @@ type Props = {
 };
 
 export const UpdateSprintModal: FC<Props> = ({ modal, setModal, sprint }) => {
-  const updateSprintMutation = useUpdateSprintMutation({
-    onSuccess: () => setModal(false),
-  });
   const [request, setRequest] = useState<UpdateSprintRequest>({
     name: '',
     endDate: '',
     startDate: '',
+  });
+
+  const validationErrorsStore = useValidationErrorsStore();
+  const updateSprintMutation = useUpdateSprintMutation({
+    onError: validationErrorsStore.setFromError,
+    onMutate: validationErrorsStore.clearAll,
+    onSuccess: () => setModal(false),
   });
 
   useEffect(() => {
@@ -38,11 +43,16 @@ export const UpdateSprintModal: FC<Props> = ({ modal, setModal, sprint }) => {
     <BaseModal
       title={'Update sprint'}
       modal={modal}
+      onClose={validationErrorsStore.clearAll}
       setModal={setModal}
       onConfirm={onUpdate}
       confirmLoading={updateSprintMutation.isPending}
     >
-      <UpdateSprintForm request={request} setRequest={setRequest} />
+      <UpdateSprintForm
+        request={request}
+        setRequest={setRequest}
+        validationErrorsStore={validationErrorsStore}
+      />
     </BaseModal>
   );
 };

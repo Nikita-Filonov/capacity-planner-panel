@@ -3,7 +3,7 @@ import { type FC, useEffect, useState } from 'react';
 import { CreateSprintForm } from '@/entities/sprint/ui';
 import type { CreateSprintRequest } from '@/entities/sprint/types';
 import dayjs from 'dayjs';
-import { toApiDate } from '@/shared/libs/api';
+import { toApiDate, useValidationErrorsStore } from '@/shared/libs/api';
 import { useGetUsersQuery } from '@/entities/user/api';
 import { useCreateSprintMutation } from '@/entities/sprint/api';
 
@@ -31,8 +31,11 @@ export const CreateSprintModal: FC<Props> = (props) => {
     buildDefaultRequest({ projectId }),
   );
 
+  const validationErrorsStore = useValidationErrorsStore();
   const getUsersQuery = useGetUsersQuery({ enabled: modal });
   const createSprintMutation = useCreateSprintMutation({
+    onError: validationErrorsStore.setFromError,
+    onMutate: validationErrorsStore.clearAll,
     onSuccess: () => setModal(false),
   });
 
@@ -51,6 +54,7 @@ export const CreateSprintModal: FC<Props> = (props) => {
       title={'Create sprint'}
       modal={modal}
       loading={getUsersQuery.isPending}
+      onClose={validationErrorsStore.clearAll}
       setModal={setModal}
       onConfirm={onCreate}
       confirmLoading={createSprintMutation.isPending}
@@ -59,6 +63,7 @@ export const CreateSprintModal: FC<Props> = (props) => {
         users={users}
         request={request}
         setRequest={setRequest}
+        validationErrorsStore={validationErrorsStore}
       />
     </BaseModal>
   );
