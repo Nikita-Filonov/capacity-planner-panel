@@ -11,13 +11,15 @@ import type {
 export const getUserVacation = async (
   id: UserVacationId,
 ): Promise<GetUserVacationResponse> => {
-  return httpClient.get(`user-vacations/${id}`).json<GetUserVacationResponse>();
+  return httpClient()
+    .get(`user-vacations/${id}`)
+    .json<GetUserVacationResponse>();
 };
 
 export const getUserVacations = async (
   query: GetUserVacationsQuery,
 ): Promise<GetUserVacationsResponse> => {
-  return httpClient
+  return httpClient()
     .get('user-vacations', { searchParams: getQueryString(query) })
     .json<GetUserVacationsResponse>();
 };
@@ -25,7 +27,7 @@ export const getUserVacations = async (
 export const createUserVacation = async (
   request: CreateUserVacationRequest,
 ): Promise<GetUserVacationResponse> => {
-  return httpClient
+  return httpClient()
     .post('user-vacations', { json: request })
     .json<GetUserVacationResponse>();
 };
@@ -34,11 +36,11 @@ export const updateUserVacation = async (
   id: UserVacationId,
   request: UpdateUserVacationRequest,
 ): Promise<GetUserVacationResponse> => {
-  return httpClient
+  return httpClient()
     .patch(`user-vacations/${id}`, { json: request })
     .json<GetUserVacationResponse>();
 };
 
 export const deleteUserVacation = async (id: UserVacationId): Promise<void> => {
-  await httpClient.delete(`user-vacations/${id}`);
+  await httpClient().delete(`user-vacations/${id}`);
 };

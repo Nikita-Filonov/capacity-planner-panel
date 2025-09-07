@@ -11,13 +11,13 @@ import type {
 } from '@/entities/sprint/types';
 
 export const getSprint = async (id: SprintId): Promise<GetSprintResponse> => {
-  return await httpClient.get(`sprints/${id}`).json<GetSprintResponse>();
+  return await httpClient().get(`sprints/${id}`).json<GetSprintResponse>();
 };
 
 export const getSprints = async (
   query: GetSprintsQuery,
 ): Promise<GetSprintsResponse> => {
-  return await httpClient
+  return await httpClient()
     .get('sprints', { searchParams: getQueryString(query) })
     .json<GetSprintsResponse>();
 };
@@ -25,7 +25,7 @@ export const getSprints = async (
 export const createSprint = async (
   request: CreateSprintRequest,
 ): Promise<GetSprintResponse> => {
-  return await httpClient
+  return await httpClient()
     .post('sprints', { json: request })
     .json<GetSprintResponse>();
 };
@@ -34,20 +34,20 @@ export const updateSprint = async (
   id: SprintId,
   request: UpdateSprintRequest,
 ): Promise<GetSprintResponse> => {
-  return await httpClient
+  return await httpClient()
     .patch(`sprints/${id}`, { json: request })
     .json<GetSprintResponse>();
 };
 
 export const deleteSprint = async (id: SprintId): Promise<void> => {
-  await httpClient.delete(`sprints/${id}`);
+  await httpClient().delete(`sprints/${id}`);
 };
 
 export const setSprintUsers = async (
   id: SprintId,
   request: SetSprintUsersRequest,
 ): Promise<GetSprintResponse> => {
-  return await httpClient
+  return await httpClient()
     .put(`sprints/${id}/users`, { json: request })
     .json<GetSprintResponse>();
 };
@@ -55,7 +55,7 @@ export const setSprintUsers = async (
 export const getSprintCapacity = async (
   id: SprintId,
 ): Promise<GetSprintCapacityResponse> => {
-  return await httpClient
+  return await httpClient()
     .get(`sprints/${id}/capacity`)
     .json<GetSprintCapacityResponse>();
 };
@@ -63,7 +63,7 @@ export const getSprintCapacity = async (
 export const publishSprintCapacityReport = async (
   sprintId: SprintId,
 ): Promise<void> => {
-  await httpClient.post(`sprints/${sprintId}/publish-capacity-report`, {
+  await httpClient().post(`sprints/${sprintId}/publish-capacity-report`, {
     json: {},
   });
 };
