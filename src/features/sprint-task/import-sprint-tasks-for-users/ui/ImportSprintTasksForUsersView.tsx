@@ -5,6 +5,7 @@ import type { ImportSprintTasksFromTrackerForUsersRequest } from '@/entities/spr
 import { ImportSprintTasksForm } from '@/entities/sprint-task/ui';
 import { useImportSprintTasksFromTrackerForUsersMutation } from '@/entities/sprint-task/api';
 import { Box, Divider, Typography } from '@mui/material';
+import { useValidationErrorsStore } from '@/shared/libs/api';
 
 type Props = {
   sprintId: SprintId;
@@ -19,8 +20,12 @@ export const ImportSprintTasksForUsersView: FC<Props> = (props) => {
       sprintId,
       projectId,
     });
+
+  const validationErrorsStore = useValidationErrorsStore();
   const importSprintTaskMutation =
     useImportSprintTasksFromTrackerForUsersMutation({
+      onError: validationErrorsStore.setFromError,
+      onMutate: validationErrorsStore.clearAll,
       onSuccess: () => setRequest({ ...request, taskRef: '' }),
     });
 
@@ -33,6 +38,7 @@ export const ImportSprintTasksForUsersView: FC<Props> = (props) => {
         request={request}
         onImport={onImport}
         setRequest={setRequest}
+        validationErrorsStore={validationErrorsStore}
       />
       <Typography variant="caption" color="text.secondary">
         Distribute task among sprint users

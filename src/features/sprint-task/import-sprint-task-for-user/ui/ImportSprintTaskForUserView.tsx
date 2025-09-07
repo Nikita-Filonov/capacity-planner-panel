@@ -1,7 +1,8 @@
 import { type FC, useState } from 'react';
-import type { ImportSprintTaskFromTrackerForUserRequest } from '@/entities/sprint-task/types';
+import { useValidationErrorsStore } from '@/shared/libs/api';
 import { ImportSprintTasksForm } from '@/entities/sprint-task/ui';
 import { useImportSprintTaskFromTrackerForUserMutation } from '@/entities/sprint-task/api';
+import type { ImportSprintTaskFromTrackerForUserRequest } from '@/entities/sprint-task/types';
 
 type Props = {
   userId: number;
@@ -18,8 +19,12 @@ export const ImportSprintTaskForUserView: FC<Props> = (props) => {
       sprintId,
       projectId,
     });
+
+  const validationErrorsStore = useValidationErrorsStore();
   const importSprintTaskMutation =
     useImportSprintTaskFromTrackerForUserMutation({
+      onError: validationErrorsStore.setFromError,
+      onMutate: validationErrorsStore.clearAll,
       onSuccess: () => setRequest({ ...request, taskRef: '' }),
     });
 
@@ -31,6 +36,7 @@ export const ImportSprintTaskForUserView: FC<Props> = (props) => {
       request={request}
       onImport={onImport}
       setRequest={setRequest}
+      validationErrorsStore={validationErrorsStore}
     />
   );
 };

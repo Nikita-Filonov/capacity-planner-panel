@@ -3,6 +3,7 @@ import { type FC, useEffect, useState } from 'react';
 import { CreateSprintTaskForm } from '@/entities/sprint-task/ui';
 import type { CreateSprintTaskRequest } from '@/entities/sprint-task/types';
 import { useCreateSprintTaskMutation } from '@/entities/sprint-task/api';
+import { useValidationErrorsStore } from '@/shared/libs/api';
 
 type Props = {
   modal: boolean;
@@ -30,7 +31,11 @@ export const CreateSprintTaskModal: FC<Props> = (props) => {
   const [request, setRequest] = useState<CreateSprintTaskRequest>(
     buildDefaultRequest({ userId, sprintId }),
   );
+
+  const validationErrorsStore = useValidationErrorsStore();
   const createSprintTaskMutation = useCreateSprintTaskMutation({
+    onError: validationErrorsStore.setFromError,
+    onMutate: validationErrorsStore.clearAll,
     onSuccess: () => setModal(false),
   });
 
@@ -46,11 +51,16 @@ export const CreateSprintTaskModal: FC<Props> = (props) => {
     <BaseModal
       title={'Create sprint task'}
       modal={modal}
+      onClose={validationErrorsStore.clearAll}
       setModal={setModal}
       onConfirm={onCreate}
       confirmLoading={createSprintTaskMutation.isPending}
     >
-      <CreateSprintTaskForm request={request} setRequest={setRequest} />
+      <CreateSprintTaskForm
+        request={request}
+        setRequest={setRequest}
+        validationErrorsStore={validationErrorsStore}
+      />
     </BaseModal>
   );
 };

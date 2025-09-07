@@ -6,6 +6,7 @@ import type {
 } from '@/entities/sprint-task/types';
 import { CreateSprintTaskForm } from '@/entities/sprint-task/ui';
 import { useUpdateSprintTaskMutation } from '@/entities/sprint-task/api';
+import { useValidationErrorsStore } from '@/shared/libs/api';
 
 type Props = {
   modal: boolean;
@@ -20,7 +21,11 @@ export const UpdateSprintTaskModal: FC<Props> = (props) => {
     estimate: 0,
     important: false,
   });
+
+  const validationErrorsStore = useValidationErrorsStore();
   const updateSprintTaskMutation = useUpdateSprintTaskMutation({
+    onError: validationErrorsStore.setFromError,
+    onMutate: validationErrorsStore.clearAll,
     onSuccess: () => setModal(false),
   });
 
@@ -46,11 +51,16 @@ export const UpdateSprintTaskModal: FC<Props> = (props) => {
     <BaseModal
       title={'Update sprint task'}
       modal={modal}
+      onClose={validationErrorsStore.clearAll}
       setModal={setModal}
       onConfirm={onUpdate}
       confirmLoading={updateSprintTaskMutation.isPending}
     >
-      <CreateSprintTaskForm request={request} setRequest={setRequest} />
+      <CreateSprintTaskForm
+        request={request}
+        setRequest={setRequest}
+        validationErrorsStore={validationErrorsStore}
+      />
     </BaseModal>
   );
 };
