@@ -10,13 +10,16 @@ type Props = {
   sx?: SxProps<Theme>;
   label: string;
   value: Date | null;
+  error?: boolean;
   maxDate?: Date;
   minDate?: Date;
   onChange: (value: Date | null) => void;
+  helperText?: string;
 };
 
 export const BaseDatePicker: FC<Props> = (props) => {
-  const { sx, label, value, onChange, maxDate, minDate } = props;
+  const { sx, label, value, error, onChange, helperText, maxDate, minDate } =
+    props;
 
   return (
     <LocalizationProvider adapterLocale={enUS} dateAdapter={AdapterDateFns}>
@@ -25,7 +28,9 @@ export const BaseDatePicker: FC<Props> = (props) => {
           textField: {
             sx,
             size: 'small',
+            error,
             fullWidth: true,
+            helperText,
             placeholder: '15.06.2022',
           },
         }}
