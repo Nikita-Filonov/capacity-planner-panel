@@ -4,6 +4,7 @@ import { BaseTextInput } from '@/shared/ui/input';
 import { BaseDatePicker } from '@/shared/ui/date-picker';
 import type { ValidationErrorsStore } from '@/shared/libs/api';
 import { fromApiDate, toApiDate } from '@/shared/libs/api';
+import { ValidationErrorsView } from '@/shared/ui/views';
 
 type Props<Request extends UpdateSprintRequest> = {
   request: Request;
@@ -38,6 +39,7 @@ export const UpdateSprintForm = <Request extends UpdateSprintRequest>(
 
   return (
     <Box>
+      <ValidationErrorsView validationErrorsStore={validationErrorsStore} />
       <BaseTextInput
         sx={{ mt: 0 }}
         label={'Name'}
