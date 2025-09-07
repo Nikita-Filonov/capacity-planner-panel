@@ -5,11 +5,13 @@ import type {
 } from '@/entities/user-vacation/types';
 import { UserVacationReasonSelect } from './UserVacationReasonSelect';
 import { BaseDatePicker } from '@/shared/ui/date-picker';
+import type { ValidationErrorsStore } from '@/shared/libs/api';
 import { fromApiDate, toApiDate } from '@/shared/libs/api';
 
 type Props<Request extends UpdateUserVacationRequest> = {
   request: Request;
   setRequest: (request: Request) => void;
+  validationErrorsStore: ValidationErrorsStore;
 };
 
 export const CreateUserVacationForm = <
@@ -17,7 +19,7 @@ export const CreateUserVacationForm = <
 >(
   props: Props<Request>,
 ) => {
-  const { request, setRequest } = props;
+  const { request, setRequest, validationErrorsStore } = props;
 
   const onRequest =
     <K extends keyof Request>(key: K) =>
@@ -55,13 +57,17 @@ export const CreateUserVacationForm = <
         sx={{ mt: 3 }}
         label={'Start date'}
         value={fromApiDate(request.startDate)}
+        error={validationErrorsStore.at('body.startDate')}
         onChange={onStartDate}
+        helperText={validationErrorsStore.text('body.startDate')}
       />
       <BaseDatePicker
         sx={{ mt: 3 }}
         label={'End date'}
+        error={validationErrorsStore.at('body.endDate')}
         value={fromApiDate(request.endDate)}
         onChange={onEndDate}
+        helperText={validationErrorsStore.text('body.endDate')}
       />
     </Box>
   );

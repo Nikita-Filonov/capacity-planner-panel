@@ -7,6 +7,7 @@ import type {
 import { UserVacationReason } from '@/entities/user-vacation/types';
 import { CreateUserVacationForm } from '@/entities/user-vacation/ui';
 import { useUpdateUserVacationMutation } from '@/entities/user-vacation/api';
+import { useValidationErrorsStore } from '@/shared/libs/api';
 
 type Props = {
   modal: boolean;
@@ -22,7 +23,10 @@ export const UpdateUserVacationModal: FC<Props> = (props) => {
     startDate: '',
   });
 
+  const validationErrorsStore = useValidationErrorsStore();
   const updateUserVacationMutation = useUpdateUserVacationMutation({
+    onError: validationErrorsStore.setFromError,
+    onMutate: validationErrorsStore.clearAll,
     onSuccess: () => setModal(false),
   });
 
@@ -44,11 +48,16 @@ export const UpdateUserVacationModal: FC<Props> = (props) => {
     <BaseModal
       title={'Update user vacation'}
       modal={modal}
+      onClose={validationErrorsStore.clearAll}
       setModal={setModal}
       onConfirm={onUpdate}
       confirmLoading={updateUserVacationMutation.isPending}
     >
-      <CreateUserVacationForm request={request} setRequest={setRequest} />
+      <CreateUserVacationForm
+        request={request}
+        setRequest={setRequest}
+        validationErrorsStore={validationErrorsStore}
+      />
     </BaseModal>
   );
 };

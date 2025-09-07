@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
 import { BaseModal } from '@/shared/ui/modal';
-import { toApiDate } from '@/shared/libs/api';
+import { toApiDate, useValidationErrorsStore } from '@/shared/libs/api';
 import { type FC, useEffect, useState } from 'react';
 import { CreateUserVacationForm } from '@/entities/user-vacation/ui';
 import type { CreateUserVacationRequest } from '@/entities/user-vacation/types';
@@ -30,7 +30,10 @@ export const CreateUserVacationModal: FC<Props> = (props) => {
     buildDefaultRequest({ userId }),
   );
 
+  const validationErrorsStore = useValidationErrorsStore();
   const createUserVacationMutation = useCreateUserVacationMutation({
+    onError: validationErrorsStore.setFromError,
+    onMutate: validationErrorsStore.clearAll,
     onSuccess: () => setModal(false),
   });
 
@@ -46,11 +49,16 @@ export const CreateUserVacationModal: FC<Props> = (props) => {
     <BaseModal
       title={'Create user vacation'}
       modal={modal}
+      onClose={validationErrorsStore.clearAll}
       setModal={setModal}
       onConfirm={onCreate}
       confirmLoading={createUserVacationMutation.isPending}
     >
-      <CreateUserVacationForm request={request} setRequest={setRequest} />
+      <CreateUserVacationForm
+        request={request}
+        setRequest={setRequest}
+        validationErrorsStore={validationErrorsStore}
+      />
     </BaseModal>
   );
 };
