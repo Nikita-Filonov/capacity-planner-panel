@@ -5,3 +5,4 @@ export * from './HeaderView';
 export * from './ActionsView';
 export * from './LoadingView';
 export * from './DetailsView';
+export * from './ValidationErrorsView';
