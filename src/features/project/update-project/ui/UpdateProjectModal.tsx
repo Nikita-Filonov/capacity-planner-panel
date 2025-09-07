@@ -2,6 +2,7 @@ import { BaseModal } from '@/shared/ui/modal';
 import { type FC, useEffect, useState } from 'react';
 import type { Project, UpdateProjectRequest } from '@/entities/project/types';
 import { Tracker } from '@/shared/constants';
+import { useValidationErrorsStore } from '@/shared/libs/api';
 import { CreateProjectForm } from '@/entities/project/ui';
 import { useUpdateProjectMutation } from '@/entities/project/api';
 
@@ -17,7 +18,10 @@ export const UpdateProjectModal: FC<Props> = ({ modal, setModal, project }) => {
     tracker: Tracker.JIRA,
     trackerProjectId: '',
   });
+  const validationErrorsStore = useValidationErrorsStore();
   const updateProjectMutation = useUpdateProjectMutation({
+    onError: validationErrorsStore.setFromError,
+    onMutate: validationErrorsStore.clearAll,
     onSuccess: () => setModal(false),
   });
 
@@ -40,10 +44,15 @@ export const UpdateProjectModal: FC<Props> = ({ modal, setModal, project }) => {
       title={'Update project'}
       modal={modal}
       loading={updateProjectMutation.isPending}
+      onClose={validationErrorsStore.clearAll}
       setModal={setModal}
       onConfirm={onUpdate}
     >
-      <CreateProjectForm request={request} setRequest={setRequest} />
+      <CreateProjectForm
+        request={request}
+        setRequest={setRequest}
+        validationErrorsStore={validationErrorsStore}
+      />
     </BaseModal>
   );
 };
