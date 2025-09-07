@@ -1,6 +1,7 @@
 import { BaseModal } from '@/shared/ui/modal';
 import { type FC, useEffect, useState } from 'react';
 import { TrackerFieldType } from '@/shared/constants';
+import { useValidationErrorsStore } from '@/shared/libs/api';
 import { CreateRoleTrackerRuleForm } from '@/entities/role-tracker-rule/ui';
 import { useUpdateRoleTrackerRuleMutation } from '@/entities/role-tracker-rule/api';
 import {
@@ -24,7 +25,10 @@ export const UpdateRoleTrackerRuleModal: FC<Props> = (props) => {
     trackerIssueTypeId: '',
     trackerIssueTypeKey: '',
   });
+  const validationErrorsStore = useValidationErrorsStore();
   const updateRoleTrackerRuleMutation = useUpdateRoleTrackerRuleMutation({
+    onError: validationErrorsStore.setFromError,
+    onMutate: validationErrorsStore.clearAll,
     onSuccess: () => setModal(false),
   });
 
@@ -50,10 +54,15 @@ export const UpdateRoleTrackerRuleModal: FC<Props> = (props) => {
       title={'Update role tracker rule'}
       loading={updateRoleTrackerRuleMutation.isPending}
       modal={modal}
+      onClose={validationErrorsStore.clearAll}
       setModal={setModal}
       onConfirm={onUpdate}
     >
-      <CreateRoleTrackerRuleForm request={request} setRequest={setRequest} />
+      <CreateRoleTrackerRuleForm
+        request={request}
+        setRequest={setRequest}
+        validationErrorsStore={validationErrorsStore}
+      />
     </BaseModal>
   );
 };
