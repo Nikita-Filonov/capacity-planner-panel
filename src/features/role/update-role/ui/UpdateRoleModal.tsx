@@ -3,6 +3,7 @@ import { type FC, useEffect, useState } from 'react';
 import { useUpdateRoleMutation } from '@/entities/role/api';
 import type { SimpleRole, UpdateRoleRequest } from '@/entities/role/types';
 import { CreateRoleForm } from '@/entities/role/ui';
+import { useValidationErrorsStore } from '@/shared/libs/api';
 
 type Props = {
   role: SimpleRole;
@@ -16,7 +17,10 @@ export const UpdateRoleModal: FC<Props> = ({ role, modal, setModal }) => {
     hoursPerDay: 8,
     adjustmentHoursPerSprint: 0,
   });
+  const validationErrorsStore = useValidationErrorsStore();
   const updateRoleMutation = useUpdateRoleMutation({
+    onError: validationErrorsStore.setFromError,
+    onMutate: validationErrorsStore.clearAll,
     onSuccess: () => setModal(false),
   });
 
@@ -37,10 +41,15 @@ export const UpdateRoleModal: FC<Props> = ({ role, modal, setModal }) => {
       title={'Update role'}
       loading={updateRoleMutation.isPending}
       modal={modal}
+      onClose={validationErrorsStore.clearAll}
       setModal={setModal}
       onConfirm={onUpdate}
     >
-      <CreateRoleForm request={request} setRequest={setRequest} />
+      <CreateRoleForm
+        request={request}
+        setRequest={setRequest}
+        validationErrorsStore={validationErrorsStore}
+      />
     </BaseModal>
   );
 };
