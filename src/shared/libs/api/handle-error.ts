@@ -6,9 +6,5 @@ export const handleHTTPError = (error: unknown) => {
     if (error.isSystemError) {
       return notifyError(error.systemError);
     }
-
-    return notifyError(`HTTP ${error.status ?? ''}`);
   }
-
-  return notifyError(error instanceof Error ? error.message : 'Unknown error');
 };
