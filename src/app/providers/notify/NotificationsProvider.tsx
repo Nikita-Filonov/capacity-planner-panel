@@ -14,6 +14,7 @@ type ToastState = {
 };
 
 export const NotificationsProvider = ({ children }: PropsWithChildren) => {
+  const [open, setOpen] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
 
   useEffect(() => {
@@ -23,16 +24,22 @@ export const NotificationsProvider = ({ children }: PropsWithChildren) => {
         variant: options?.variant ?? 'error',
         duration: options?.duration ?? 4000,
       });
+      setOpen(true);
     });
   }, []);
 
-  const onClose = () => setToast(null);
+  const onClose = (_: unknown, reason?: string) => {
+    if (reason === 'clickaway') {
+      return;
+    }
+    setOpen(false);
+  };
 
   return (
     <Fragment>
       {children}
       <Snackbar
-        open={!!toast}
+        open={open}
         onClose={onClose}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         autoHideDuration={toast?.duration}
