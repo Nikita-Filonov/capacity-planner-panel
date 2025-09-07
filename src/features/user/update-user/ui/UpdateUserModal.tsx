@@ -4,6 +4,7 @@ import type { SimpleUser, UpdateUserRequest } from '@/entities/user/types';
 import { CreateUserForm } from '@/entities/user/ui';
 import { useGetRolesQuery } from '@/entities/role/api';
 import { useUpdateUserMutation } from '@/entities/user/api';
+import { useValidationErrorsStore } from '@/shared/libs/api';
 
 type Props = {
   user: SimpleUser;
@@ -19,8 +20,11 @@ export const UpdateUserModal: FC<Props> = ({ modal, setModal, user }) => {
     jiraAccountId: '',
   });
 
+  const validationErrorsStore = useValidationErrorsStore();
   const getRolesQuery = useGetRolesQuery({ enabled: modal });
   const updateUserMutation = useUpdateUserMutation({
+    onError: validationErrorsStore.setFromError,
+    onMutate: validationErrorsStore.clearAll,
     onSuccess: () => setModal(false),
   });
 
@@ -44,12 +48,18 @@ export const UpdateUserModal: FC<Props> = ({ modal, setModal, user }) => {
       title={'Update user'}
       modal={modal}
       loading={getRolesQuery.isPending}
+      onClose={validationErrorsStore.clearAll}
       setModal={setModal}
       onConfirm={onUpdate}
       confirmLoading={updateUserMutation.isPending}
       confirmDisabled={request.username.length === 0}
     >
-      <CreateUserForm roles={roles} request={request} setRequest={setRequest} />
+      <CreateUserForm
+        roles={roles}
+        request={request}
+        setRequest={setRequest}
+        validationErrorsStore={validationErrorsStore}
+      />
     </BaseModal>
   );
 };
