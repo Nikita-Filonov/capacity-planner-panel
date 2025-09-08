@@ -4,6 +4,7 @@ import { BaseTextInput } from '@/shared/ui/input';
 import { TrackerFieldType } from '@/shared/constants';
 import { TrackerFieldTypeSelect } from '@/entities/tracker/ui';
 import type { ValidationErrorsStore } from '@/shared/libs/api';
+import { ValidationErrorsView } from '@/shared/ui/views';
 
 type Props<Request extends UpdateRoleTrackerRuleRequest> = {
   request: Request;
@@ -32,6 +33,7 @@ export const CreateRoleTrackerRuleForm = <
 
   return (
     <Box>
+      <ValidationErrorsView validationErrorsStore={validationErrorsStore} />
       <BaseTextInput
         sx={{ mt: 0 }}
         label={'Tracker field id'}
