@@ -33,6 +33,7 @@ export const UpdateSprintTaskModal: FC<Props> = (props) => {
     if (modal) {
       setRequest({
         key: sprintTask.key,
+        name: sprintTask.name,
         estimate: sprintTask.estimate,
         important: sprintTask.important,
       });
