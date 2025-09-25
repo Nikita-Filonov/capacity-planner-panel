@@ -3,10 +3,10 @@ import {
   ListItemAvatar,
   ListItemButton,
   ListItemIcon,
-  ListItemText,
 } from '@mui/material';
 import { FC, ReactNode } from 'react';
 import { useDraggable } from '@dnd-kit/core';
+import { BaseListItemText } from './BaseListItemText';
 
 type Props = {
   id: string;
@@ -62,7 +62,7 @@ export const DraggableListItem: FC<Props> = (props) => {
       <ListItemButton selected={selected} disabled={disabled} onClick={onClick}>
         {icon && <ListItemIcon>{icon}</ListItemIcon>}
         {avatar && <ListItemAvatar>{avatar}</ListItemAvatar>}
-        <ListItemText primary={title} secondary={subtitle} />
+        <BaseListItemText title={title} subtitle={subtitle} />
         {label}
       </ListItemButton>
     </ListItem>

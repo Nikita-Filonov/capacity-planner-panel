@@ -20,6 +20,7 @@ const buildDefaultRequest = ({
   sprintId: number;
 }): CreateSprintTaskRequest => ({
   key: '',
+  name: null,
   userId,
   estimate: 0,
   sprintId,

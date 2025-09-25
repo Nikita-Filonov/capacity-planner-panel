@@ -4,6 +4,7 @@ import { DraggableListItem } from '@/shared/ui/list-item';
 import type { SimpleUser } from '@/entities/user/types';
 import type { SprintTask } from '@/entities/sprint-task/types';
 import type { FC, MouseEventHandler } from 'react';
+import { getSprintTaskTitle } from '@/entities/sprint-task/libs';
 import { SprintTaskListItemMenu } from './SprintTaskListItemMenu';
 import { SprintTaskEstimateChip } from './SprintTaskEstimateChip';
 import { TrackerIcon } from '@/entities/tracker/ui';
@@ -45,7 +46,7 @@ export const SprintTaskListItem: FC<Props> = (props) => {
         />
       }
       icon={<TrackerIcon tracker={sprintTask.tracker} onClick={onOpenURL} />}
-      title={sprintTask.key}
+      title={getSprintTaskTitle(sprintTask)}
       label={
         <Stack spacing={1} direction={'row'}>
           {sprintTask.important && (

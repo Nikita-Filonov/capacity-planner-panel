@@ -31,6 +31,13 @@ export const CreateSprintTaskForm = <Request extends UpdateSprintTaskRequest>(
         onChange={onRequest('key')}
         helperText={validationErrorsStore.text('body.key')}
       />
+      <BaseTextInput
+        label={'Name'}
+        value={request.name || ''}
+        error={validationErrorsStore.at('body.name')}
+        onChange={onRequest('name')}
+        helperText={validationErrorsStore.text('body.name')}
+      />
       <BaseNumberInput
         label={'Estimate'}
         value={request.estimate}

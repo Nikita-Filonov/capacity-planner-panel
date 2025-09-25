@@ -8,6 +8,7 @@ export interface SprintTask {
   id: SprintTaskId;
   key: string;
   url: string;
+  name: string | null;
   units: TimeUnit;
   userId: SprintId;
   tracker: Tracker;
@@ -18,6 +19,7 @@ export interface SprintTask {
 
 export interface CreateSprintTaskRequest {
   key: string;
+  name: string | null;
   userId: SprintId;
   estimate: number;
   sprintId: SprintId;
@@ -26,6 +28,7 @@ export interface CreateSprintTaskRequest {
 
 export interface UpdateSprintTaskRequest {
   key?: string;
+  name?: string | null;
   userId?: UserId;
   estimate?: number;
   important?: boolean;
