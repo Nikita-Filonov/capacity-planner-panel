@@ -1,4 +1,4 @@
-import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
+import PersonOutlineIcon from '@mui/icons-material/PersonOutlined';
 import { BaseListItem } from '@/shared/ui/list-item';
 import type { SimpleUser } from '@/entities/user/types';
 import { UserListItemMenu } from './UserListItemMenu';

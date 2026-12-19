@@ -21,9 +21,9 @@ export const useCreateRoleMutation = (
     ...options,
     mutationKey: rolesKeys.create(),
     mutationFn: ({ request }) => createRole(request),
-    onSuccess: async (data, variables, context) => {
+    onSuccess: async (data, variables, context, mutationContext) => {
       await qc.invalidateQueries({ queryKey: rolesKeys.list() });
-      options?.onSuccess?.(data, variables, context);
+      options?.onSuccess?.(data, variables, context, mutationContext);
     },
   });
 };
@@ -40,9 +40,9 @@ export const useUpdateRoleMutation = (
     ...options,
     mutationKey: rolesKeys.update(),
     mutationFn: ({ id, request }) => updateRole(id, request),
-    onSuccess: async (data, variables, context) => {
+    onSuccess: async (data, variables, context, mutationContext) => {
       await qc.invalidateQueries({ queryKey: rolesKeys.list() });
-      options?.onSuccess?.(data, variables, context);
+      options?.onSuccess?.(data, variables, context, mutationContext);
     },
   });
 };
@@ -56,9 +56,9 @@ export const useDeleteRoleMutation = (
     ...options,
     mutationKey: rolesKeys.delete(),
     mutationFn: ({ id }) => deleteRole(id),
-    onSuccess: async (data, variables, context) => {
+    onSuccess: async (data, variables, context, mutationContext) => {
       await qc.invalidateQueries({ queryKey: rolesKeys.list() });
-      options?.onSuccess?.(data, variables, context);
+      options?.onSuccess?.(data, variables, context, mutationContext);
     },
   });
 };

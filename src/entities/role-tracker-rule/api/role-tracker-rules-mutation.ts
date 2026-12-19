@@ -33,9 +33,9 @@ export const useCreateRoleTrackerRuleMutation = (
     ...options,
     mutationKey: roleTrackerRulesKeys.create(),
     mutationFn: ({ request }) => createRoleTrackerRule(request),
-    onSuccess: async (data, variables, ctx) => {
+    onSuccess: async (data, variables, ctx, mutationContext) => {
       await qc.invalidateQueries({ queryKey: roleTrackerRulesKeys.list() });
-      options?.onSuccess?.(data, variables, ctx);
+      options?.onSuccess?.(data, variables, ctx, mutationContext);
     },
   });
 };
@@ -51,9 +51,9 @@ export const useUpdateRoleTrackerRuleMutation = (
     ...options,
     mutationKey: roleTrackerRulesKeys.update(),
     mutationFn: ({ id, request }) => updateRoleTrackerRule(id, request),
-    onSuccess: async (data, variables, ctx) => {
+    onSuccess: async (data, variables, ctx, mutationContext) => {
       await qc.invalidateQueries({ queryKey: roleTrackerRulesKeys.list() });
-      options?.onSuccess?.(data, variables, ctx);
+      options?.onSuccess?.(data, variables, ctx, mutationContext);
     },
   });
 };
@@ -69,9 +69,9 @@ export const useDeleteRoleTrackerRuleMutation = (
     ...options,
     mutationKey: roleTrackerRulesKeys.delete(),
     mutationFn: ({ id }) => deleteRoleTrackerRule(id),
-    onSuccess: async (data, variables, ctx) => {
+    onSuccess: async (data, variables, ctx, mutationContext) => {
       await qc.invalidateQueries({ queryKey: roleTrackerRulesKeys.list() });
-      options?.onSuccess?.(data, variables, ctx);
+      options?.onSuccess?.(data, variables, ctx, mutationContext);
     },
   });
 };

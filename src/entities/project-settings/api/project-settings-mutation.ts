@@ -21,11 +21,11 @@ export const useUpdateProjectSettingsMutation = (
     ...options,
     mutationKey: projectSettingsKeys.update(),
     mutationFn: ({ id, request }) => updateProjectSettings(id, request),
-    onSuccess: async (data, variables, context) => {
+    onSuccess: async (data, variables, context, mutationContext) => {
       await qc.invalidateQueries({
         queryKey: projectSettingsKeys.detail(variables.id),
       });
-      options?.onSuccess?.(data, variables, context);
+      options?.onSuccess?.(data, variables, context, mutationContext);
     },
   });
 };

@@ -27,12 +27,15 @@ export const UserView: FC<Props> = ({ user, onUserDetails }) => {
 
   return (
     <Box>
-      <Stack direction="row" alignItems="center" justifyContent="space-between">
-        <Stack direction="row" alignItems="center" spacing={2}>
+      <Stack
+        direction="row"
+        sx={{ alignItems: 'center', justifyContent: 'space-between' }}
+      >
+        <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
           <BaseAvatar>{user.username?.charAt(0).toUpperCase()}</BaseAvatar>
-          <Name fontWeight={600}>{user.username}</Name>
+          <Name sx={{ fontWeight: 600 }}>{user.username}</Name>
         </Stack>
-        <Stack direction="row" alignItems="center" spacing={2}>
+        <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
           <BaseChip label={user.role.name} color="default" />
           {onUserDetails && (
             <BaseIconButton onClick={onDetails}>

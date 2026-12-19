@@ -21,9 +21,9 @@ export const useCreateUserMutation = (
     ...options,
     mutationKey: usersKeys.create(),
     mutationFn: ({ request }) => createUser(request),
-    onSuccess: async (data, variables, context) => {
+    onSuccess: async (data, variables, context, mutationContext) => {
       await qc.invalidateQueries({ queryKey: usersKeys.list() });
-      options?.onSuccess?.(data, variables, context);
+      options?.onSuccess?.(data, variables, context, mutationContext);
     },
   });
 };
@@ -40,9 +40,9 @@ export const useUpdateUserMutation = (
     ...options,
     mutationKey: usersKeys.update(),
     mutationFn: ({ id, request }) => updateUser(id, request),
-    onSuccess: async (data, variables, context) => {
+    onSuccess: async (data, variables, context, mutationContext) => {
       await qc.invalidateQueries({ queryKey: usersKeys.list() });
-      options?.onSuccess?.(data, variables, context);
+      options?.onSuccess?.(data, variables, context, mutationContext);
     },
   });
 };
@@ -56,9 +56,9 @@ export const useDeleteUserMutation = (
     ...options,
     mutationKey: usersKeys.delete(),
     mutationFn: ({ id }) => deleteUser(id),
-    onSuccess: async (data, variables, context) => {
+    onSuccess: async (data, variables, context, mutationContext) => {
       await qc.invalidateQueries({ queryKey: usersKeys.list() });
-      options?.onSuccess?.(data, variables, context);
+      options?.onSuccess?.(data, variables, context, mutationContext);
     },
   });
 };

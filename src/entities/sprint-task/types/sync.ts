@@ -7,13 +7,11 @@ export interface ImportSprintTasksFromTrackerForSprintRequest {
   projectId: ProjectId;
 }
 
-export interface ImportSprintTasksFromTrackerForUsersRequest
-  extends ImportSprintTasksFromTrackerForSprintRequest {
+export interface ImportSprintTasksFromTrackerForUsersRequest extends ImportSprintTasksFromTrackerForSprintRequest {
   taskRef: string;
 }
 
-export interface ImportSprintTaskFromTrackerForUserRequest
-  extends ImportSprintTasksFromTrackerForUsersRequest {
+export interface ImportSprintTaskFromTrackerForUserRequest extends ImportSprintTasksFromTrackerForUsersRequest {
   userId: UserId;
 }
 

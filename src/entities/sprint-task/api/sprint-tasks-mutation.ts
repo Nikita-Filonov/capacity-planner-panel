@@ -57,12 +57,12 @@ export const useCreateSprintTaskMutation = (
     ...options,
     mutationKey: sprintTasksKeys.create(),
     mutationFn: ({ request }) => createSprintTask(request),
-    onSuccess: async (data, variables, ctx) => {
+    onSuccess: async (data, variables, ctx, mutationContext) => {
       await qc.invalidateQueries({ queryKey: sprintTasksKeys.list() });
       await qc.invalidateQueries({
         queryKey: sprintsKeys.capacity(variables.request.sprintId),
       });
-      options?.onSuccess?.(data, variables, ctx);
+      options?.onSuccess?.(data, variables, ctx, mutationContext);
     },
   });
 };
@@ -80,12 +80,12 @@ export const useUpdateSprintTaskMutation = (
     ...options,
     mutationKey: sprintTasksKeys.update(),
     mutationFn: ({ id, request }) => updateSprintTask(id, request),
-    onSuccess: async (data, variables, ctx) => {
+    onSuccess: async (data, variables, ctx, mutationContext) => {
       await qc.invalidateQueries({ queryKey: sprintTasksKeys.list() });
       await qc.invalidateQueries({
         queryKey: sprintsKeys.capacity(variables.sprintId),
       });
-      options?.onSuccess?.(data, variables, ctx);
+      options?.onSuccess?.(data, variables, ctx, mutationContext);
     },
   });
 };
@@ -102,12 +102,12 @@ export const useDeleteSprintTaskMutation = (
     ...options,
     mutationKey: sprintTasksKeys.delete(),
     mutationFn: ({ id }) => deleteSprintTask(id),
-    onSuccess: async (data, variables, ctx) => {
+    onSuccess: async (data, variables, ctx, mutationContext) => {
       await qc.invalidateQueries({ queryKey: sprintTasksKeys.list() });
       await qc.invalidateQueries({
         queryKey: sprintsKeys.capacity(variables.sprintId),
       });
-      options?.onSuccess?.(data, variables, ctx);
+      options?.onSuccess?.(data, variables, ctx, mutationContext);
     },
   });
 };
@@ -124,12 +124,12 @@ export const useCloneSprintTasksMutation = (
     ...options,
     mutationKey: sprintTasksKeys.clone(),
     mutationFn: ({ request }) => cloneSprintTasks(request),
-    onSuccess: async (data, variables, ctx) => {
+    onSuccess: async (data, variables, ctx, mutationContext) => {
       await qc.invalidateQueries({ queryKey: sprintTasksKeys.list() });
       await qc.invalidateQueries({
         queryKey: sprintsKeys.capacity(variables.request.destinationSprintId),
       });
-      options?.onSuccess?.(data, variables, ctx);
+      options?.onSuccess?.(data, variables, ctx, mutationContext);
     },
   });
 };
@@ -146,12 +146,12 @@ export const usePushSprintTasksToTrackerMutation = (
     ...options,
     mutationKey: sprintTasksKeys.pushToTracker(),
     mutationFn: ({ request }) => pushSprintTasksToTracker(request),
-    onSuccess: async (data, variables, ctx) => {
+    onSuccess: async (data, variables, ctx, mutationContext) => {
       await qc.invalidateQueries({ queryKey: sprintTasksKeys.list() });
       await qc.invalidateQueries({
         queryKey: sprintsKeys.capacity(variables.request.sprintId),
       });
-      options?.onSuccess?.(data, variables, ctx);
+      options?.onSuccess?.(data, variables, ctx, mutationContext);
     },
   });
 };
@@ -168,12 +168,12 @@ export const usePullSprintTasksFromTrackerMutation = (
     ...options,
     mutationKey: sprintTasksKeys.pullFromTracker(),
     mutationFn: ({ request }) => pullSprintTasksFromTracker(request),
-    onSuccess: async (data, variables, ctx) => {
+    onSuccess: async (data, variables, ctx, mutationContext) => {
       await qc.invalidateQueries({ queryKey: sprintTasksKeys.list() });
       await qc.invalidateQueries({
         queryKey: sprintsKeys.capacity(variables.request.sprintId),
       });
-      options?.onSuccess?.(data, variables, ctx);
+      options?.onSuccess?.(data, variables, ctx, mutationContext);
     },
   });
 };
@@ -190,12 +190,12 @@ export const useImportSprintTaskFromTrackerForUserMutation = (
     ...options,
     mutationKey: sprintTasksKeys.importFromTrackerForUser(),
     mutationFn: ({ request }) => importSprintTaskFromTrackerForUser(request),
-    onSuccess: async (data, variables, ctx) => {
+    onSuccess: async (data, variables, ctx, mutationContext) => {
       await qc.invalidateQueries({ queryKey: sprintTasksKeys.list() });
       await qc.invalidateQueries({
         queryKey: sprintsKeys.capacity(variables.request.sprintId),
       });
-      options?.onSuccess?.(data, variables, ctx);
+      options?.onSuccess?.(data, variables, ctx, mutationContext);
     },
   });
 };
@@ -212,12 +212,12 @@ export const useImportSprintTasksFromTrackerForUsersMutation = (
     ...options,
     mutationKey: sprintTasksKeys.importFromTrackerForUsers(),
     mutationFn: ({ request }) => importSprintTasksFromTrackerForUsers(request),
-    onSuccess: async (data, variables, ctx) => {
+    onSuccess: async (data, variables, ctx, mutationContext) => {
       await qc.invalidateQueries({ queryKey: sprintTasksKeys.list() });
       await qc.invalidateQueries({
         queryKey: sprintsKeys.capacity(variables.request.sprintId),
       });
-      options?.onSuccess?.(data, variables, ctx);
+      options?.onSuccess?.(data, variables, ctx, mutationContext);
     },
   });
 };
@@ -234,12 +234,12 @@ export const useImportSprintTasksFromTrackerForSprintMutation = (
     ...options,
     mutationKey: sprintTasksKeys.importFromTrackerForSprint(),
     mutationFn: ({ request }) => importSprintTasksFromTrackerForSprint(request),
-    onSuccess: async (data, variables, ctx) => {
+    onSuccess: async (data, variables, ctx, mutationContext) => {
       await qc.invalidateQueries({ queryKey: sprintTasksKeys.list() });
       await qc.invalidateQueries({
         queryKey: sprintsKeys.capacity(variables.request.sprintId),
       });
-      options?.onSuccess?.(data, variables, ctx);
+      options?.onSuccess?.(data, variables, ctx, mutationContext);
     },
   });
 };

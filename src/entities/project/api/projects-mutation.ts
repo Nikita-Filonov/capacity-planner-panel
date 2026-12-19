@@ -24,9 +24,9 @@ export const useCreateProjectMutation = (
     ...options,
     mutationKey: projectsKeys.create(),
     mutationFn: ({ request }) => createProject(request),
-    onSuccess: async (data, variables, context) => {
+    onSuccess: async (data, variables, context, mutationContext) => {
       await qc.invalidateQueries({ queryKey: projectsKeys.list() });
-      options?.onSuccess?.(data, variables, context);
+      options?.onSuccess?.(data, variables, context, mutationContext);
     },
   });
 };
@@ -43,9 +43,9 @@ export const useUpdateProjectMutation = (
     ...options,
     mutationKey: projectsKeys.update(),
     mutationFn: ({ id, request }) => updateProject(id, request),
-    onSuccess: async (data, variables, context) => {
+    onSuccess: async (data, variables, context, mutationContext) => {
       await qc.invalidateQueries({ queryKey: projectsKeys.list() });
-      options?.onSuccess?.(data, variables, context);
+      options?.onSuccess?.(data, variables, context, mutationContext);
     },
   });
 };
@@ -59,9 +59,9 @@ export const useDeleteProjectMutation = (
     ...options,
     mutationKey: projectsKeys.delete(),
     mutationFn: ({ id }) => deleteProject(id),
-    onSuccess: async (data, variables, context) => {
+    onSuccess: async (data, variables, context, mutationContext) => {
       await qc.invalidateQueries({ queryKey: projectsKeys.list() });
-      options?.onSuccess?.(data, variables, context);
+      options?.onSuccess?.(data, variables, context, mutationContext);
     },
   });
 };

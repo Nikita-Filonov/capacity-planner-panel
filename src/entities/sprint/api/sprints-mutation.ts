@@ -32,9 +32,9 @@ export const useCreateSprintMutation = (
     ...options,
     mutationKey: sprintsKeys.create(),
     mutationFn: ({ request }) => createSprint(request),
-    onSuccess: async (data, variables, context) => {
+    onSuccess: async (data, variables, context, mutationContext) => {
       await qc.invalidateQueries({ queryKey: sprintsKeys.list() });
-      options?.onSuccess?.(data, variables, context);
+      options?.onSuccess?.(data, variables, context, mutationContext);
     },
   });
 };
@@ -51,9 +51,9 @@ export const useUpdateSprintMutation = (
     ...options,
     mutationKey: sprintsKeys.update(),
     mutationFn: ({ id, request }) => updateSprint(id, request),
-    onSuccess: async (data, variables, context) => {
+    onSuccess: async (data, variables, context, mutationContext) => {
       await qc.invalidateQueries({ queryKey: sprintsKeys.list() });
-      options?.onSuccess?.(data, variables, context);
+      options?.onSuccess?.(data, variables, context, mutationContext);
     },
   });
 };
@@ -67,9 +67,9 @@ export const useDeleteSprintMutation = (
     ...options,
     mutationKey: sprintsKeys.delete(),
     mutationFn: ({ id }) => deleteSprint(id),
-    onSuccess: async (data, variables, context) => {
+    onSuccess: async (data, variables, context, mutationContext) => {
       await qc.invalidateQueries({ queryKey: sprintsKeys.list() });
-      options?.onSuccess?.(data, variables, context);
+      options?.onSuccess?.(data, variables, context, mutationContext);
     },
   });
 };
@@ -86,7 +86,7 @@ export const useSetSprintUsersMutation = (
     ...options,
     mutationKey: sprintsKeys.setUsers(),
     mutationFn: ({ id, request }) => setSprintUsers(id, request),
-    onSuccess: async (data, variables, context) => {
+    onSuccess: async (data, variables, context, mutationContext) => {
       await qc.invalidateQueries({ queryKey: sprintsKeys.list() });
       await qc.invalidateQueries({
         queryKey: sprintsKeys.detail(variables.id),
@@ -94,7 +94,7 @@ export const useSetSprintUsersMutation = (
       await qc.invalidateQueries({
         queryKey: sprintsKeys.capacity(variables.id),
       });
-      options?.onSuccess?.(data, variables, context);
+      options?.onSuccess?.(data, variables, context, mutationContext);
     },
   });
 };
@@ -108,11 +108,11 @@ export const usePublishSprintCapacityReportMutation = (
     ...options,
     mutationKey: sprintsKeys.publishCapacityReport(),
     mutationFn: ({ id }) => publishSprintCapacityReport(id),
-    onSuccess: async (data, variables, context) => {
+    onSuccess: async (data, variables, context, mutationContext) => {
       await qc.invalidateQueries({
         queryKey: sprintsKeys.capacity(variables.id),
       });
-      options?.onSuccess?.(data, variables, context);
+      options?.onSuccess?.(data, variables, context, mutationContext);
     },
   });
 };

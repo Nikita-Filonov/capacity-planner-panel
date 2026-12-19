@@ -27,9 +27,9 @@ export const useCreateUserVacationMutation = (
     ...options,
     mutationKey: userVacationsKeys.create(),
     mutationFn: ({ request }) => createUserVacation(request),
-    onSuccess: async (data, variables, ctx) => {
+    onSuccess: async (data, variables, ctx, mutationContext) => {
       await qc.invalidateQueries({ queryKey: userVacationsKeys.list() });
-      options?.onSuccess?.(data, variables, ctx);
+      options?.onSuccess?.(data, variables, ctx, mutationContext);
     },
   });
 };
@@ -45,9 +45,9 @@ export const useUpdateUserVacationMutation = (
     ...options,
     mutationKey: userVacationsKeys.update(),
     mutationFn: ({ id, request }) => updateUserVacation(id, request),
-    onSuccess: async (data, variables, ctx) => {
+    onSuccess: async (data, variables, ctx, mutationContext) => {
       await qc.invalidateQueries({ queryKey: userVacationsKeys.list() });
-      options?.onSuccess?.(data, variables, ctx);
+      options?.onSuccess?.(data, variables, ctx, mutationContext);
     },
   });
 };
@@ -60,9 +60,9 @@ export const useDeleteUserVacationMutation = (
     ...options,
     mutationKey: userVacationsKeys.delete(),
     mutationFn: ({ id }) => deleteUserVacation(id),
-    onSuccess: async (data, variables, ctx) => {
+    onSuccess: async (data, variables, ctx, mutationContext) => {
       await qc.invalidateQueries({ queryKey: userVacationsKeys.list() });
-      options?.onSuccess?.(data, variables, ctx);
+      options?.onSuccess?.(data, variables, ctx, mutationContext);
     },
   });
 };
