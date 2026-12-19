@@ -8,7 +8,7 @@ const getHTTPClient = (): KyInstance => {
   return ky.create({
     hooks: {
       afterResponse: [
-        async (_req, _opt, response) => {
+        async ({ response }) => {
           if (response.ok) return response;
 
           let body: unknown;
@@ -28,7 +28,7 @@ const getHTTPClient = (): KyInstance => {
       ],
     },
     headers: { 'Content-Type': 'application/json' },
-    prefixUrl: SettingsManager.apiUrl,
+    prefix: SettingsManager.apiUrl,
     throwHttpErrors: false,
   });
 };
