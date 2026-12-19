@@ -31,7 +31,6 @@ export const BaseDatePicker: FC<Props> = (props) => {
             error,
             fullWidth: true,
             helperText,
-            placeholder: '15.06.2022',
           },
         }}
         value={value}
