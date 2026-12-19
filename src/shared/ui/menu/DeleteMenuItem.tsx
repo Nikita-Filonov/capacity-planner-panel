@@ -1,6 +1,6 @@
 import { BaseMenuItem } from './BaseMenuItem';
 import type { FC } from 'react';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 
 type Props = {
   onClick?: () => void;

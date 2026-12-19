@@ -70,7 +70,7 @@ export const DroppableList: FC<Props> = (props) => {
     <Fragment>
       {title && (
         <HeaderView
-          title={<Typography fontWeight="bold">{title}</Typography>}
+          title={<Typography sx={{ fontWeight: 'bold' }}>{title}</Typography>}
           right={
             <Fragment>
               {length != null && (

@@ -3,7 +3,7 @@ import { Stack } from '@mui/material';
 
 export const ChipsView: FC<PropsWithChildren> = ({ children }) => {
   return (
-    <Stack direction="column" spacing={1} alignItems="flex-start">
+    <Stack direction="column" spacing={1} sx={{ alignItems: 'flex-start' }}>
       {children}
     </Stack>
   );
