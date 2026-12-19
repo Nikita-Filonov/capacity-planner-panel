@@ -1,0 +1,14 @@
+node_modules
+dist
+.git
+.env
+.env.*
+.idea
+.DS_Store
+npm-debug.log*
+.github
+coverage
+examples
+playwright-report
+test-results
+tests
