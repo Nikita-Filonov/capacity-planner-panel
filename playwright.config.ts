@@ -7,6 +7,7 @@ export default defineConfig({
   testMatch: '**/*.e2e.ts',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
+  workers: 2,
   use: { baseURL, browserName: 'chromium', trace: 'retain-on-failure' },
   webServer: {
     command: 'node server.js',

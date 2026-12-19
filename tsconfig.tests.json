@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "types": ["vite/client", "vite-plugin-svgr/client", "node"]
+  },
+  "include": [
+    "src/**/*.d.ts",
+    "tests",
+    "playwright.config.ts",
+    "vitest.config.ts"
+  ]
+}

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SettingsManager } from '../../src/shared/config/settings';
+import { SettingsManager } from './settings';
 
 afterEach(() => {
   vi.unstubAllEnvs();
