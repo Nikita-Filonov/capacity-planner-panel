@@ -27,6 +27,7 @@ jobs:
           path: coverage/lcov.info
           if-no-files-found: error
       - name: Upload coverage to Codecov
+        if: github.ref == 'refs/heads/main'
         uses: codecov/codecov-action@v7
         with:
           use_oidc: true
