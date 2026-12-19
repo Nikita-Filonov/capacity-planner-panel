@@ -1,5 +1,5 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import HomePage from '@/pages/home/home-page/ui';
 import ProjectsPage from '@/pages/projects/projects-page/ui';
 import SprintsPage from '@/pages/sprints/sprints-page/ui';
@@ -9,6 +9,7 @@ import RoleTrackerRulesPage from '@/pages/roles/role-tracker-rules-page/ui';
 import UsersPage from '@/pages/users/users-page/ui';
 import UserVacationsPage from '@/pages/users/user-vacations-page/ui';
 import { AppRoutes } from '@/shared/routing';
+import { sprint, vacation } from '@/test/fixtures/demo';
 import { installApi, renderPage } from '@/test/fixtures/render';
 
 const menu = async (
@@ -330,6 +331,46 @@ describe('Capacity Planner pages', () => {
     );
   });
 
+  it('submits edited sprint dates and keeps the previous date when its field is cleared', async () => {
+    const { user } = renderPage(
+      AppRoutes.SPRINTS,
+      '/projects/1/sprints',
+      <SprintsPage />,
+    );
+    const dialog = await menu(user, /Checkout launch/, 'Edit');
+    const start = within(dialog).getByRole('group', { name: 'Start date' });
+    await user.click(within(start).getByRole('spinbutton', { name: 'Day' }));
+    await user.keyboard('{Backspace}');
+
+    const [startCalendar, endCalendar] = within(dialog).getAllByRole('button', {
+      name: /choose date/i,
+    });
+    await user.click(startCalendar);
+    let calendar = await screen.findByRole('grid');
+    await user.click(within(calendar).getByRole('gridcell', { name: '12' }));
+    await user.click(endCalendar);
+    calendar = await screen.findByRole('grid');
+    await user.click(within(calendar).getByRole('gridcell', { name: '21' }));
+
+    const end = within(dialog).getByRole('group', { name: 'End date' });
+    await user.click(within(end).getByRole('spinbutton', { name: 'Day' }));
+    await user.keyboard('{Backspace}');
+    await user.click(within(dialog).getByRole('button', { name: 'Confirm' }));
+    await waitFor(() =>
+      expect(api.requests).toContainEqual(
+        expect.objectContaining({
+          method: 'PATCH',
+          pathname: `/api/v1/sprints/${sprint.id}`,
+          payload: {
+            name: sprint.name,
+            startDate: '2027-01-12',
+            endDate: '2027-01-21',
+          },
+        }),
+      ),
+    );
+  });
+
   it('creates a vacation with the selected reason and default date range', async () => {
     const { user } = renderPage(
       AppRoutes.USER_VACATIONS,
@@ -359,6 +400,61 @@ describe('Capacity Planner pages', () => {
         },
       }),
     );
+  });
+
+  it('submits calendar dates and preserves the last selected vacation reason', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2027, 0, 11, 12));
+    try {
+      const { user } = renderPage(
+        AppRoutes.USER_VACATIONS,
+        '/users/1/vacations',
+        <UserVacationsPage />,
+      );
+      await screen.findAllByText(/Vacation/i);
+      await user.click(screen.getByTestId('AddIcon'));
+      const dialog = await screen.findByRole('dialog');
+      const reason = within(dialog).getByRole('combobox', {
+        name: 'Select reason',
+      });
+      await user.click(reason);
+      await user.click(await screen.findByRole('option', { name: /Day off/i }));
+      await user.click(reason);
+      await user.click(
+        await screen.findByRole('option', { name: /Select reason/i }),
+      );
+      expect(reason).toHaveTextContent(/Day off/i);
+
+      const [startCalendar, endCalendar] = within(dialog).getAllByRole(
+        'button',
+        {
+          name: /choose date/i,
+        },
+      );
+      await user.click(startCalendar);
+      let calendar = await screen.findByRole('grid');
+      await user.click(within(calendar).getByRole('gridcell', { name: '13' }));
+      await user.click(endCalendar);
+      calendar = await screen.findByRole('grid');
+      await user.click(within(calendar).getByRole('gridcell', { name: '15' }));
+      await user.click(within(dialog).getByRole('button', { name: 'Confirm' }));
+      await waitFor(() =>
+        expect(api.requests).toContainEqual(
+          expect.objectContaining({
+            method: 'POST',
+            pathname: '/api/v1/user-vacations',
+            payload: {
+              userId: vacation.userId,
+              reason: 'DAY_OFF',
+              startDate: '2027-01-13',
+              endDate: '2027-01-15',
+            },
+          }),
+        ),
+      );
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('saves Slack settings from the project menu', async () => {

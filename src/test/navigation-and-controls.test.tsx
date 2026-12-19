@@ -1,10 +1,18 @@
-import { act, render, renderHook, screen } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState, type PropsWithChildren } from 'react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { expect, it, vi } from 'vitest';
 import { AppThemeProvider } from '@/app/providers/theme';
 import { NotificationsProvider } from '@/app/providers/notify';
+import { SprintCapacityView } from '@/entities/sprint/ui';
+import { TimeUnit } from '@/shared/constants/time-unit';
 import { useAppNavigate } from '@/shared/routing/hooks';
 import { BaseTabs } from '@/shared/ui/tab';
 import { BaseMultipleInput } from '@/shared/ui/input';
@@ -12,7 +20,7 @@ import { ThemeToggleButton } from '@/shared/ui/theme';
 import { DetailsView } from '@/shared/ui/views';
 import { loadFromStorage, StorageKey } from '@/shared/libs/storage';
 import { getDeltaColor } from '@/shared/libs/delta/color';
-import { notifySuccess } from '@/shared/notify';
+import { notify, notifySuccess } from '@/shared/notify';
 
 it('navigates to every entity route using its route parameters', () => {
   const wrapper = ({ children }: PropsWithChildren) => (
@@ -145,6 +153,57 @@ it('shows a notification and dismisses it with the close action', async () => {
   await user.click(screen.getByRole('button', { name: 'Close' }));
   expect(screen.queryByRole('alert')).not.toBeVisible();
 });
+
+it('keeps a notification after clicking outside and dismisses it after its timeout', () => {
+  vi.useFakeTimers();
+  try {
+    render(
+      <NotificationsProvider>
+        <button>Outside notification</button>
+      </NotificationsProvider>,
+    );
+    act(() => notify('Report could not be sent'));
+    act(() => vi.advanceTimersByTime(100));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Outside notification' }),
+    );
+    expect(screen.getByRole('alert')).toBeVisible();
+
+    act(() => vi.advanceTimersByTime(3900));
+    act(() => vi.runOnlyPendingTimers());
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it.each([
+  { plan: 0, utilization: null, barValue: '0', label: '+8h' },
+  { plan: 5, utilization: 1.6, barValue: '100', label: '+3h' },
+])(
+  'shows workload when planned time is $plan hours',
+  ({ plan, utilization, barValue, label }) => {
+    render(
+      <SprintCapacityView
+        capacity={{
+          plan,
+          utilization,
+          fact: 8,
+          delta: 8 - plan,
+          units: TimeUnit.HOURS,
+        }}
+      />,
+    );
+    expect(screen.getByText(`${plan}h`)).toBeVisible();
+    expect(screen.getByText('8h')).toBeVisible();
+    expect(screen.getByText(label)).toBeVisible();
+    expect(screen.getByRole('progressbar')).toHaveAttribute(
+      'aria-valuenow',
+      barValue,
+    );
+    if (utilization) expect(screen.getByText('160%')).toBeVisible();
+  },
+);
 
 it.each([
   [-1, 'info'],

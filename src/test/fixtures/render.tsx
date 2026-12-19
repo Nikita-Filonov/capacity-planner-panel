@@ -1,12 +1,17 @@
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import {
+  MutationCache,
+  QueryClient,
+  QueryClientProvider,
+} from '@tanstack/react-query';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import type { ReactElement } from 'react';
 import { vi } from 'vitest';
 import { AppThemeProvider } from '@/app/providers/theme';
 import { NotificationsProvider } from '@/app/providers/notify';
 import { SettingsManager } from '@/shared/config/settings';
+import { handleHTTPError } from '@/shared/libs/api';
 import { createDemoApi } from '@/test/fixtures/api';
 
 const fetchMock = vi.fn<typeof fetch>();
@@ -42,6 +47,7 @@ export const renderPage = (
     { initialEntries: [url] },
   );
   const queryClient = new QueryClient({
+    mutationCache: new MutationCache({ onError: handleHTTPError }),
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
   });
   return {

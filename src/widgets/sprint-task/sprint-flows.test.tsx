@@ -209,6 +209,32 @@ describe('Sprint planning flows', () => {
     );
   });
 
+  it('keeps the task form open after a duplicate key and lets the user retry', async () => {
+    const { user } = await openSprint();
+    const header = screen.getAllByText('Tasks', { exact: true })[0];
+    await user.click(within(header.parentElement!).getByTestId('AddIcon'));
+    const dialog = await screen.findByRole('dialog', {
+      name: 'Create sprint task',
+    });
+    const key = within(dialog).getByRole('textbox', { name: 'Key' });
+    await user.type(key, 'ATL-12');
+    api.nextReplies.set('POST /api/v1/sprint-tasks', {
+      status: 409,
+      body: { detail: 'Task already exists' },
+    });
+    const confirm = within(dialog).getByRole('button', { name: 'Confirm' });
+    await user.click(confirm);
+    expect(await screen.findByText('Task already exists')).toBeVisible();
+    expect(dialog).toBeVisible();
+    expect(key).toHaveValue('ATL-12');
+
+    await user.clear(key);
+    await user.type(key, 'ATL-19');
+    await user.click(confirm);
+    await close();
+    expect(await screen.findByText(/ATL-19/)).toBeVisible();
+  });
+
   it('marks a task, copies its Jira link, then opens, edits and deletes the task', async () => {
     const { user } = await openSprint();
     const writeText = vi.spyOn(navigator.clipboard, 'writeText');
